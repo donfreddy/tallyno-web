@@ -39,8 +39,8 @@ the access control.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `NUXT_API_BASE` | `http://localhost:3000` | tallyno-api base URL (server side only) |
-| `NUXT_PUBLIC_SITE_URL` | `https://tallyno.example` | Public origin of this app, for Open Graph URLs |
-| `NUXT_PUBLIC_MARKETING_URL` | `https://tallyno.example` | Marketing site, target of `/` and of the install buttons |
+| `NUXT_PUBLIC_SITE_URL` | `https://app.tallyno.com` | Public origin of this app, for Open Graph URLs |
+| `NUXT_PUBLIC_MARKETING_URL` | `https://tallyno.com` | Marketing site, target of `/` and of the install buttons |
 
 ## Development
 
