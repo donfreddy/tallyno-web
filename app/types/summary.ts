@@ -42,6 +42,8 @@ export interface PublicExpenseSummary {
   myPart: PublicParticipant | null
   /** True when the PRIVATE level needs the viewer to identify themselves. */
   requiresViewerName: boolean
+  /** A personal PRIVATE link: myPart comes from the link, no name asked. */
+  personal?: boolean
   shareText: string
   shareUrl: string
   whatsappLink: string

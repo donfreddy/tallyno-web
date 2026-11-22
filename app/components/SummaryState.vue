@@ -11,8 +11,9 @@ if (import.meta.server) {
 const message = computed(() => {
   if (props.status === 410) {
     return {
-      title: 'Ce lien a expiré',
-      text: 'Les liens de récap restent ouverts 7 jours. Demande un nouveau lien au groupe, ou retrouve tout dans l\'app.',
+      // Expired after 7 days, or turned off by the person who sent it.
+      title: 'Ce lien n\'est plus actif',
+      text: 'Il a expiré (les liens de récap restent ouverts 7 jours) ou la personne qui l\'a envoyé l\'a désactivé. Demande un nouveau lien au groupe, ou retrouve tout dans l\'app.',
     }
   }
   if (props.status === 404) {

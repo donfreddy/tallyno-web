@@ -28,6 +28,7 @@ const state = computed(() =>
         viewerNotFound: expense.value.viewerNotFound,
         me: me.value,
         payerName: expense.value.payerName,
+        personal: expense.value.personal === true,
       })
     : null,
 )
@@ -117,7 +118,7 @@ useSeoMeta({
         </p>
       </template>
 
-      <p class="text-sm">
+      <p v-if="!expense.personal" class="text-sm">
         <NuxtLink :to="{ query: {} }" class="font-semibold text-petrol-700 underline underline-offset-2">
           Ce n'est pas moi
         </NuxtLink>
