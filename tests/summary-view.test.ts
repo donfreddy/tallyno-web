@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { dialablePhone, findMe, formatPhone, isRound, listsPaymentStatusByName, myPartState } from '../app/utils/summary-view'
+import {
+  dialablePhone,
+  findMe,
+  formatPhone,
+  isRound,
+  listsPaymentStatusByName,
+  myPartState,
+  payLinkLabel,
+} from '../app/utils/summary-view'
 import type { RecapParticipant } from '../app/types/summary'
 
 const me = (name: string, settled: boolean, amount?: number): RecapParticipant => ({
@@ -65,6 +73,21 @@ describe('myPartState', () => {
 
   it('recognises the person who advanced the money', () => {
     expect(myPartState({ ...base, viewerName: 'Freddy', me: me('Freddy', true, 6400) })).toBe('is-payer')
+  })
+  it('a personal link shows its person without asking a name', () => {
+    const personal = { ...base, personal: true, viewerName: null }
+    expect(myPartState({ ...personal, me: me('Joël', false, 6400) })).toBe('owes')
+    expect(myPartState({ ...personal, me: me('Joël', true, 6400) })).toBe('settled')
+    // Its participant is gone: no picker to fall back on.
+    expect(myPartState(personal)).toBe('no-amounts')
+  })
+})
+
+describe('payLinkLabel', () => {
+  it('a SOCIAL link promises how to pay, never a part it cannot show', () => {
+    expect(payLinkLabel('SOCIAL', false)).toBe('Comment payer')
+    expect(payLinkLabel('SOCIAL', true)).toBe('Comment payer ma cotisation')
+    expect(payLinkLabel('DETAILED', false)).toBe('Voir ma part et comment payer')
   })
 })
 

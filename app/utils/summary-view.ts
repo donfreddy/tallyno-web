@@ -11,6 +11,15 @@ export function listsPaymentStatusByName(level: SummaryLevel): boolean {
   return level === 'DETAILED'
 }
 
+/**
+ * The link to the personal page. A SOCIAL link carries no one's amount:
+ * it only promises how to pay, not "my part".
+ */
+export function payLinkLabel(level: SummaryLevel, round: boolean): string {
+  if (level === 'SOCIAL') return round ? 'Comment payer ma cotisation' : 'Comment payer'
+  return round ? 'Voir ma cotisation et comment payer' : 'Voir ma part et comment payer'
+}
+
 export function isRound(expense: Pick<ExpenseRecap, 'round'>): boolean {
   return expense.round !== null
 }
@@ -29,12 +38,19 @@ export function myPartState(input: {
   viewerNotFound: boolean
   me: RecapParticipant | null
   payerName: string
+  /** A personal link: its person is known, no name to pick. */
+  personal?: boolean
 }): MyPartState {
   // SOCIAL links carry no individual amount, whatever name is asked.
   if (input.level === 'SOCIAL') return 'no-amounts'
-  if (input.viewerNotFound) return 'unknown-name'
-  if (!input.viewerName) return 'pick-name'
-  if (!input.me || typeof input.me.amount !== 'number') return 'unknown-name'
+  if (input.personal) {
+    if (!input.me || typeof input.me.amount !== 'number') return 'no-amounts'
+  }
+  else {
+    if (input.viewerNotFound) return 'unknown-name'
+    if (!input.viewerName) return 'pick-name'
+    if (!input.me || typeof input.me.amount !== 'number') return 'unknown-name'
+  }
   if (input.me.name === input.payerName) return 'is-payer'
   return input.me.settled ? 'settled' : 'owes'
 }

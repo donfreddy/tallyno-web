@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isRound, listsPaymentStatusByName } from '~/utils/summary-view'
+import { isRound, listsPaymentStatusByName, payLinkLabel } from '~/utils/summary-view'
 
 const route = useRoute()
 const token = route.params.token as string
@@ -11,6 +11,7 @@ const { data: expense, pending, error } = await useAsyncData(`expense-${token}`,
 const round = computed(() => (expense.value ? isRound(expense.value) : false))
 const progress = computed(() => expense.value?.progress ?? { confirmed: 0, pending: 0, total: 0 })
 const showNames = computed(() => (expense.value ? listsPaymentStatusByName(expense.value.level) : false))
+const payLink = computed(() => (expense.value ? payLinkLabel(expense.value.level, round.value) : ''))
 const shareUrl = computed(() => expense.value?.shareUrl ?? new URL(`/s/${token}`, siteUrl).href)
 
 // Open Graph is rendered on the server so WhatsApp reads it from the first HTML.
@@ -50,13 +51,14 @@ useSeoMeta({
       :to="`/s/${token}/me`"
       class="flex items-center justify-between rounded-2xl bg-white ring-1 ring-zinc-200 px-4 py-4 font-semibold hover:ring-petrol-300"
     >
-      {{ round ? 'Voir ma cotisation et comment payer' : 'Voir ma part et comment payer' }}
+      {{ payLink }}
       <svg class="size-5 text-petrol-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
       </svg>
     </NuxtLink>
 
-    <section v-if="expense.shareText">
+    <!-- A personal link is for one person: nothing to send to the group. -->
+    <section v-if="expense.shareText && !expense.personal">
       <h2 class="mb-2 font-bold">Partager ce récap</h2>
       <ShareSummary :share-url="shareUrl" :share-text="expense.shareText" label="Envoyer dans le groupe" />
     </section>
