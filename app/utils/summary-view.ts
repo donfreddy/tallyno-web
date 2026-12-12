@@ -16,8 +16,8 @@ export function listsPaymentStatusByName(level: SummaryLevel): boolean {
  * it only promises how to pay, not "my part".
  */
 export function payLinkLabel(level: SummaryLevel, round: boolean): string {
-  if (level === 'SOCIAL') return round ? 'Comment payer ma cotisation' : 'Comment payer'
-  return round ? 'Voir ma cotisation et comment payer' : 'Voir ma part et comment payer'
+  if (level === 'SOCIAL') return round ? 'Comment payer mon versement' : 'Comment payer'
+  return round ? 'Voir mon versement et comment payer' : 'Voir ma part et comment payer'
 }
 
 export function isRound(expense: Pick<ExpenseRecap, 'round'>): boolean {

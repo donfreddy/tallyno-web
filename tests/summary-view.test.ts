@@ -86,7 +86,7 @@ describe('myPartState', () => {
 describe('payLinkLabel', () => {
   it('a SOCIAL link promises how to pay, never a part it cannot show', () => {
     expect(payLinkLabel('SOCIAL', false)).toBe('Comment payer')
-    expect(payLinkLabel('SOCIAL', true)).toBe('Comment payer ma cotisation')
+    expect(payLinkLabel('SOCIAL', true)).toBe('Comment payer mon versement')
     expect(payLinkLabel('DETAILED', false)).toBe('Voir ma part et comment payer')
   })
 })
