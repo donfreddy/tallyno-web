@@ -2,7 +2,31 @@
 @import "@nuxt/ui";
 @import "@fontsource-variable/dm-sans";
 
-/* Same petrol scale as tallyno-mobile (AppColors.petrol*) and the marketing site. */
+/* Space Grotesk, self hosted from @fontsource-variable/space-grotesk 5.3.0
+   (OFL, public/fonts/space-grotesk-OFL.txt), the marketing site's display face. */
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Same tokens as the marketing site (tallyno-marketing src/styles/global.css),
+ * which mirror tallyno-mobile AppColors: petrol for the brand, emerald for
+ * "settled", amber for "pending".
+ */
 @theme static {
   --color-petrol-50: #ecfafb;
   --color-petrol-100: #d7f3f6;
@@ -16,28 +40,148 @@
   --color-petrol-900: #003237;
   --color-petrol-950: #001d20;
 
+  --color-page: #f3f7f7;
+  --color-ink: #18181b;
+  --color-ink-2: #52525b;
+  --color-line: #dce6e7;
+
+  --color-settled: #059669;
+  --color-pending: #f59e0b;
+
+  --font-display: "Space Grotesk Variable", "DM Sans Variable", system-ui, sans-serif;
   --font-sans: "DM Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* One curve; movement 500ms, color and opacity 300ms. */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-page);
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-petrol-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
-body {
-  font-family: var(--font-sans);
-  background: #f3f7f7;
-  color: #18181b;
-}
+@layer components {
+  /* Amounts never wrap and keep their digits aligned. */
+  .amount {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 
-/* Amounts never wrap and keep their digits aligned. */
-.amount {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
+  /* Buttons: the marketing site's shape, weight and press feedback. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 300ms var(--ease-brand),
+      color 300ms var(--ease-brand),
+      box-shadow 300ms var(--ease-brand),
+      transform 500ms var(--ease-brand);
+  }
 
-:focus-visible {
-  outline: 2.5px solid var(--color-petrol-500);
-  outline-offset: 2px;
+  .btn:active {
+    transform: scale(0.98);
+    transition-duration: 200ms;
+  }
+
+  .btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .btn-primary {
+    background: var(--color-petrol-600);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-petrol-700);
+  }
+
+  .btn-quiet {
+    background: #fff;
+    color: var(--color-petrol-700);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  .btn-quiet:hover {
+    box-shadow: inset 0 0 0 1px var(--color-petrol-300);
+    background: var(--color-petrol-50);
+  }
+
+  /* A white surface on the page tone, the way the marketing site lays its bands. */
+  .surface {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+  }
+
+  /* Rows that lead somewhere: hover and press like a button. */
+  .tappable {
+    transition:
+      border-color 300ms var(--ease-brand),
+      background-color 300ms var(--ease-brand),
+      transform 500ms var(--ease-brand);
+  }
+
+  .tappable:hover {
+    border-color: var(--color-petrol-300);
+  }
+
+  .tappable:active {
+    transform: scale(0.99);
+    transition-duration: 200ms;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0.5rem;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
 }
