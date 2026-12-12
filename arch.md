@@ -19,7 +19,9 @@ tallyno-web/                     Nuxt 4 + Nuxt UI + Tailwind 4
     │   ├── ParticipantList      names, status, amounts (DETAILED only)
     │   ├── PayInstructions      payee number and amount with copy buttons
     │   ├── CopyField, ShareSummary, InstallCta, BrandMark
+    │   ├── MemberAvatar, StatusLabel, AppIcon   shared pieces, the marketing site's look
     │   └── SummaryState         410 / 404 / 5xx messages, sets the HTTP status
+    ├── error.vue                unknown pages and crashes, in the site's frame
     ├── composables/useSummary.ts
     ├── utils/summary-view.ts    pure visibility rules (tests/summary-view.test.ts)
     └── types/summary.ts         mirrors tallyno-api public-summary.service.ts
@@ -35,3 +37,5 @@ tallyno-web/                     Nuxt 4 + Nuxt UI + Tailwind 4
   to the marketing site.
 - Nuxt UI stays, though only `<UApp>` is used today: the planned "manage from the web" screens need its forms, modals
   and toasts.
+- Same look as the marketing site: its tokens (`page`, `ink`, `line`, petrol scale), Space Grotesk for titles and
+  amounts (self hosted in `public/fonts`, OFL), DM Sans for text, one easing curve. Change both together.
