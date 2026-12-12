@@ -35,7 +35,7 @@ useSeoMeta({
   <SummarySkeleton v-if="pending" />
   <SummaryState v-else-if="error || !expense" :status="error?.statusCode" />
 
-  <div v-else class="space-y-5">
+  <div v-else class="space-y-6">
     <SummaryHeader :expense="expense" />
 
     <ProgressCard
@@ -47,19 +47,14 @@ useSeoMeta({
 
     <ParticipantList v-if="showNames" :participants="expense.participants" :currency="expense.currency" />
 
-    <NuxtLink
-      :to="`/s/${token}/me`"
-      class="flex items-center justify-between rounded-2xl bg-white ring-1 ring-zinc-200 px-4 py-4 font-semibold hover:ring-petrol-300"
-    >
+    <NuxtLink :to="`/s/${token}/me`" class="surface tappable flex items-center justify-between gap-3 px-5 py-4 font-semibold">
       {{ payLink }}
-      <svg class="size-5 text-petrol-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-      </svg>
+      <AppIcon name="chevron" :size="20" class="shrink-0 text-petrol-600" />
     </NuxtLink>
 
     <!-- A personal link is for one person: nothing to send to the group. -->
     <section v-if="expense.shareText && !expense.personal">
-      <h2 class="mb-2 font-bold">Partager ce récap</h2>
+      <h2 class="mb-3 text-lg font-bold">Partager ce récap</h2>
       <ShareSummary :share-url="shareUrl" :share-text="expense.shareText" label="Envoyer dans le groupe" />
     </section>
 

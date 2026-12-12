@@ -9,10 +9,10 @@ const props = defineProps<{ payeeName: string; payeePhone: string; amount?: numb
 </script>
 
 <template>
-  <section class="rounded-2xl bg-white ring-1 ring-zinc-200 px-4 pt-3 pb-4">
-    <h2 class="font-bold">Payer {{ payeeName }}</h2>
-    <p class="text-sm text-zinc-600">Par MTN MoMo ou Orange Money, depuis ton téléphone.</p>
-    <div class="mt-1 divide-y divide-zinc-100">
+  <section class="surface px-5 pt-4 pb-5">
+    <h2 class="text-lg font-bold">Payer {{ payeeName }}</h2>
+    <p class="text-sm text-ink-2">Par MTN MoMo ou Orange Money, depuis ton téléphone.</p>
+    <div class="mt-2 divide-y divide-line">
       <CopyField label="Numéro Mobile Money" :display="formatPhone(props.payeePhone)" :value="dialablePhone(props.payeePhone)" />
       <CopyField
         v-if="typeof amount === 'number'"
@@ -21,6 +21,9 @@ const props = defineProps<{ payeeName: string; payeePhone: string; amount?: numb
         :value="String(amount)"
       />
     </div>
-    <p class="mt-2 text-sm text-zinc-500">L'argent va directement à {{ payeeName }}. Tallyno ne le reçoit jamais.</p>
+    <p class="mt-3 flex items-start gap-2 rounded-xl bg-petrol-50 px-3 py-2.5 text-sm text-petrol-900">
+      <AppIcon name="shield" :size="18" class="mt-0.5 shrink-0 text-petrol-600" />
+      L'argent va directement à {{ payeeName }}. Tallyno ne le reçoit jamais.
+    </p>
   </section>
 </template>

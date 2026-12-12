@@ -17,16 +17,18 @@ async function copy() {
 </script>
 
 <template>
-  <div class="flex items-center justify-between gap-3 py-3">
+  <div class="flex items-center justify-between gap-3 py-3.5">
     <div class="min-w-0">
-      <p class="text-sm text-zinc-500">{{ label }}</p>
-      <p class="amount text-lg font-semibold">{{ display }}</p>
+      <p class="text-sm text-ink-2">{{ label }}</p>
+      <p class="amount font-display text-xl font-bold tracking-tight">{{ display }}</p>
     </div>
     <button
       type="button"
-      class="shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold ring-1 ring-petrol-200 text-petrol-700 hover:bg-petrol-50"
+      class="btn btn-sm btn-quiet shrink-0"
+      :class="copied && 'text-settled'"
       @click="copy"
     >
+      <AppIcon :name="copied ? 'check' : 'copy'" :size="18" />
       <span aria-live="polite">{{ copied ? 'Copié' : 'Copier' }}</span>
     </button>
   </div>

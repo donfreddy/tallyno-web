@@ -43,7 +43,7 @@ async function pick(name: string) {
 }
 
 useSeoMeta({
-  title: () => (round.value ? 'Ma cotisation' : 'Ma part'),
+  title: () => (round.value ? 'Mon versement' : 'Ma part'),
   ogTitle: () => (expense.value ? `Ta part : ${round.value ? `tour ${expense.value.round!.roundNumber}` : expense.value.description}` : 'Récap Tallyno'),
   ogDescription: () => (expense.value ? `${expense.value.groupName}, sur Tallyno` : ''),
 })
@@ -53,27 +53,26 @@ useSeoMeta({
   <SummarySkeleton v-if="status === 'pending' && !expense" />
   <SummaryState v-else-if="error || !expense" :status="error?.statusCode" />
 
-  <div v-else class="space-y-5">
+  <div v-else class="space-y-6">
     <SummaryHeader :expense="expense" />
 
     <!-- Who are you? -->
     <section v-if="state === 'pick-name' || state === 'unknown-name'">
-      <p v-if="state === 'unknown-name'" role="alert" class="mb-3 rounded-xl bg-amber-50 ring-1 ring-amber-200 px-3 py-2.5 text-sm text-amber-900">
+      <p v-if="state === 'unknown-name'" role="alert" class="mb-4 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-900">
         Ce nom ne fait pas partie de ce récap. Choisis le tien dans la liste.
       </p>
-      <h2 class="font-bold">Qui es-tu ?</h2>
-      <p class="text-sm text-zinc-600">Choisis ton nom pour voir ta part.</p>
+      <h2 class="text-2xl font-bold">Qui es-tu ?</h2>
+      <p class="mt-1 text-ink-2">Choisis ton nom pour voir ta part.</p>
       <ul class="mt-3 grid gap-2">
         <li v-for="p in expense.participants" :key="p.id">
           <button
             type="button"
-            class="w-full flex items-center gap-3 rounded-xl bg-white ring-1 ring-zinc-200 px-4 py-3 text-left font-semibold hover:ring-petrol-300"
+            class="surface tappable w-full flex items-center gap-3 px-4 py-3 text-left font-semibold"
             @click="pick(p.name)"
           >
-            <span class="size-9 shrink-0 grid place-items-center rounded-full bg-petrol-100 text-petrol-800 text-sm" aria-hidden="true">
-              {{ getInitials(p.name) }}
-            </span>
-            {{ p.name }}
+            <MemberAvatar :name="p.name" />
+            <span class="flex-1 min-w-0 truncate">{{ p.name }}</span>
+            <AppIcon name="chevron" :size="20" class="shrink-0 text-petrol-600" />
           </button>
         </li>
       </ul>
@@ -84,13 +83,13 @@ useSeoMeta({
       <section
         ref="answer"
         tabindex="-1"
-        class="rounded-2xl p-5 outline-none"
-        :class="state === 'owes' ? 'bg-petrol-900 text-white' : 'bg-emerald-50 ring-1 ring-emerald-200 text-emerald-900'"
+        class="rounded-[1.25rem] p-5 sm:p-6 outline-none"
+        :class="state === 'owes' ? 'bg-petrol-900 text-white' : 'bg-emerald-50 border border-emerald-200 text-emerald-900'"
       >
         <h2 class="text-sm" :class="state === 'owes' ? 'text-petrol-200' : 'text-emerald-800'">
-          {{ me.name }}, {{ round ? 'ta cotisation pour ce tour' : 'ta part' }}
+          {{ me.name }}, {{ round ? 'ton versement pour ce tour' : 'ta part' }}
         </h2>
-        <p class="mt-1 amount text-4xl font-bold tracking-tight">{{ formatAmount(me.amount ?? 0, expense.currency) }}</p>
+        <p class="mt-1 amount font-display text-5xl font-bold tracking-tight">{{ formatAmount(me.amount ?? 0, expense.currency) }}</p>
         <p class="mt-2" :class="state === 'owes' ? 'text-petrol-100' : ''">
           <template v-if="state === 'is-payer'">Rien à payer : c'est toi qui as avancé cette dépense.</template>
           <template v-else-if="state === 'settled'">C'est réglé : ton paiement est confirmé.</template>
@@ -106,7 +105,7 @@ useSeoMeta({
           :amount="me.amount"
           :currency="expense.currency"
         />
-        <p class="text-sm text-zinc-600">
+        <p class="text-sm text-ink-2">
           <template v-if="round">
             Une fois payé, préviens {{ expense.payerName }} ou l'organisateur de la tontine : ton paiement est confirmé
             dans Tallyno.
@@ -119,7 +118,7 @@ useSeoMeta({
       </template>
 
       <p v-if="!expense.personal" class="text-sm">
-        <NuxtLink :to="{ query: {} }" class="font-semibold text-petrol-700 underline underline-offset-2">
+        <NuxtLink :to="{ query: {} }" class="font-semibold text-petrol-700 underline decoration-petrol-700/35 decoration-[1.5px] underline-offset-[0.22em] hover:decoration-current">
           Ce n'est pas moi
         </NuxtLink>
       </p>
@@ -134,7 +133,7 @@ useSeoMeta({
         :payee-phone="expense.payeePhone"
         :currency="expense.currency"
       />
-      <p class="text-sm text-zinc-600">
+      <p class="text-sm text-ink-2">
         Ce lien montre l'avancement du groupe, pas la part de chacun. Ton montant est dans l'app Tallyno, ou demande ton
         lien personnel à {{ expense.payerName }}.
       </p>
