@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   app: {
     head: {
-      htmlAttrs: { lang: 'fr' },
+      // lang: set per request by plugins/lang.ts.
       titleTemplate: '%s | Tallyno',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },

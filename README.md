@@ -27,6 +27,12 @@ tallyno-api returns every participant's status at every level, so the filtering 
 The name on PRIVATE and DETAILED links is self-declared: anyone holding the link can pick any name. The link itself is
 the access control.
 
+## Languages
+
+The pages speak French and English, in the reader's language: `?lang=` first, then the `lang` cookie of the marketing site, then the browser's `Accept-Language`, else French (`app/i18n/lang.ts`, picked on the server by `app/plugins/lang.ts`). The text to share again comes from the API in the language the link was sent in.
+
+Every text lives in `app/i18n/messages.ts`: French is the source and English must have the same shape, or it does not compile. Read texts with `useT()`, amounts and dates with `useFormat()`, marketing links with `useMarketingUrl()` (its English pages are under `/en/`). English follows the app's tone guide (`TALLYNO_TONE_EN.md` in tallyno-mobile).
+
 ## Stack
 
 - Nuxt 4 (SSR, so WhatsApp reads the Open Graph tags from the first HTML) and Nuxt UI

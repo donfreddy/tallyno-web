@@ -1,7 +1,8 @@
 <script setup lang="ts">
 defineProps<{ text: string }>()
-const { public: { marketingUrl } } = useRuntimeConfig()
-const installUrl = new URL('/telecharger/', marketingUrl).href
+const t = useT()
+const marketing = useMarketingUrl()
+const installUrl = computed(() => marketing('download'))
 </script>
 
 <template>
@@ -12,7 +13,7 @@ const installUrl = new URL('/telecharger/', marketingUrl).href
       <p class="flex-1 text-petrol-50">{{ text }}</p>
     </div>
     <a :href="installUrl" rel="noopener" class="btn mt-4 w-full bg-white text-petrol-900 hover:bg-petrol-50">
-      Installer Tallyno, c'est gratuit
+      {{ t.common.installFree }}
     </a>
   </aside>
 </template>

@@ -1,9 +1,24 @@
-export function formatAmount(amount: number, currency = 'XAF'): string {
-  return new Intl.NumberFormat('fr-FR', { currency, style: 'currency', maximumFractionDigits: 0 }).format(amount)
+import { INTL_LOCALE, type Lang } from '../i18n/lang'
+
+/**
+ * An amount as the app writes it: no decimals, the currency after the
+ * number in both languages ("6 400 FCFA", "6,400 FCFA").
+ */
+export function formatAmount(amount: number, currency = 'XAF', lang: Lang = 'fr'): string {
+  const locale = INTL_LOCALE[lang]
+  if (lang === 'fr') {
+    return new Intl.NumberFormat(locale, { currency, style: 'currency', maximumFractionDigits: 0 }).format(amount)
+  }
+  // en-GB puts the symbol first ("FCFA 6,400"): the app keeps it after.
+  const symbol = new Intl.NumberFormat(locale, { currency, style: 'currency' })
+    .formatToParts(0)
+    .find(p => p.type === 'currency')?.value ?? currency
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(amount)
+  return `${number}\u00A0${symbol}`
 }
 
-export function formatDate(isoString: string): string {
-  return new Intl.DateTimeFormat('fr-FR', {
+export function formatDate(isoString: string, lang: Lang = 'fr'): string {
+  return new Intl.DateTimeFormat(INTL_LOCALE[lang], {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

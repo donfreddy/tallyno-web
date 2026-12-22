@@ -1,6 +1,10 @@
+<script setup lang="ts">
+const t = useT()
+</script>
+
 <template>
   <!-- Shaped like the recap it stands for: header, progress band, list. -->
-  <div class="motion-safe:animate-pulse space-y-6" aria-busy="true" aria-label="Chargement du récap">
+  <div class="motion-safe:animate-pulse space-y-6" aria-busy="true" :aria-label="t.common.loading">
     <div class="space-y-3">
       <div class="h-4 w-32 rounded-full bg-line" />
       <div class="h-9 w-60 rounded-lg bg-line" />

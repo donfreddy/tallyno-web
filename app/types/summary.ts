@@ -16,6 +16,8 @@ export interface PublicParticipant {
 export interface PublicExpenseSummary {
   token: string
   level: SummaryLevel
+  /** The language the link was shared in: [shareText] is written in it. */
+  language?: 'fr' | 'en'
   scope: 'expense'
   expenseId: string
   groupId: string
@@ -53,6 +55,8 @@ export interface PublicExpenseSummary {
 export interface PublicGroupSummary {
   token: string
   level: SummaryLevel
+  /** The language the link was shared in: [shareText] is written in it. */
+  language?: 'fr' | 'en'
   scope: 'group'
   groupId: string
   groupName: string
