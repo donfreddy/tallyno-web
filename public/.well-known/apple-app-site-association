@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["N4FCD76FGF.com.lehmora.tallyno"],
+        "components": [
+          { "/": "/s/*", "comment": "Expense and round summaries" },
+          { "/": "/g/*", "comment": "Group summaries" }
+        ]
+      }
+    ]
+  }
+}

@@ -20,6 +20,15 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   routeRules: {
+    // App Links (Android) and Universal Links (iOS): with the app installed,
+    // a /s/ or /g/ link opens it instead of this site. iOS reads the file
+    // only as JSON; both stay public and cacheable.
+    '/.well-known/apple-app-site-association': {
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' },
+    },
+    '/.well-known/assetlinks.json': {
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' },
+    },
     '/s/**': { ssr: true },
     '/g/**': { ssr: true },
     // Recaps carry names and amounts: keep them out of search engines, and
