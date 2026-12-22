@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { isPlausibleToken, toExpenseRecap, toGroupRecap, upstreamError } from '../server/utils/recap'
+import {
+  describeUpstreamFailure,
+  isPlausibleToken,
+  publicApiUrl,
+  toExpenseRecap,
+  toGroupRecap,
+  upstreamError,
+} from '../server/utils/recap'
 import type { PublicExpenseSummary, PublicGroupSummary, SummaryLevel } from '../app/types/summary'
 
 const expense = (level: SummaryLevel): PublicExpenseSummary => ({
@@ -78,6 +85,56 @@ describe('toGroupRecap', () => {
 
   it('keeps them on DETAILED links', () => {
     expect(toGroupRecap(group('DETAILED')).simplifiedDebts).toHaveLength(1)
+  })
+})
+
+describe('toExpenseRecap with the progress counted by the API', () => {
+  it('a SOCIAL link keeps the API counts, though it lists nobody', () => {
+    const raw = { ...expense('SOCIAL'), participants: [], progress: { confirmed: 5, pending: 3, total: 8 }, pendingAmount: null }
+    const recap = toExpenseRecap(raw)
+    expect(recap.participants).toEqual([])
+    expect(recap.progress).toEqual({ confirmed: 5, pending: 3, total: 8 })
+    expect(recap.pendingAmount).toBeNull()
+  })
+
+  it('a DETAILED link keeps the API sum, which leaves the payer out', () => {
+    const raw = { ...expense('DETAILED'), progress: { confirmed: 1, pending: 1, total: 2 }, pendingAmount: 6400 }
+    const recap = toExpenseRecap(raw)
+    expect(recap.progress).toEqual({ confirmed: 1, pending: 1, total: 2 })
+    expect(recap.pendingAmount).toBe(6400)
+  })
+})
+
+describe('publicApiUrl', () => {
+  it('calls the API under /v1, whatever prefix the base carries', () => {
+    const want = 'https://api.tallyno.com/v1/public/summary/abc123'
+    for (const base of [
+      'https://api.tallyno.com',
+      'https://api.tallyno.com/',
+      'https://api.tallyno.com/v1',
+      'https://api.tallyno.com/v1/',
+      'https://api.tallyno.com/api/v1',
+      ' https://api.tallyno.com ',
+    ]) {
+      expect(publicApiUrl(base, 'summary/abc123'), base).toBe(want)
+    }
+    expect(publicApiUrl('http://localhost:3000', 'groups/x')).toBe('http://localhost:3000/v1/public/groups/x')
+  })
+})
+
+describe('describeUpstreamFailure', () => {
+  it('says why, and on which host, never the URL with its token', () => {
+    expect(describeUpstreamFailure({ response: { status: 500 } }, 'https://api.tallyno.com'))
+      .toBe('tallyno-api call failed (status 500) on api.tallyno.com')
+    expect(describeUpstreamFailure({ cause: { code: 'ECONNREFUSED' } }, 'http://localhost:3000'))
+      .toBe('tallyno-api call failed (ECONNREFUSED) on localhost:3000')
+    const nested = Object.assign(new Error('fetch failed'), {
+      cause: Object.assign(new TypeError('fetch failed'), { cause: { code: 'ENOTFOUND' } }),
+    })
+    expect(describeUpstreamFailure(nested, 'https://api.example.test'))
+      .toBe('tallyno-api call failed (ENOTFOUND) on api.example.test')
+    expect(describeUpstreamFailure(new Error('x'), 'not a url'))
+      .toBe('tallyno-api call failed (no response) on invalid NUXT_API_BASE')
   })
 })
 
