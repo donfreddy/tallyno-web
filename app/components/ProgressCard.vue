@@ -10,19 +10,21 @@ const props = defineProps<{
   round?: boolean
 }>()
 
+const t = useT()
+const format = useFormat()
 const ratio = computed(() => (props.progress.total ? props.progress.confirmed / props.progress.total : 0))
 const done = computed(() => props.progress.total > 0 && props.progress.pending === 0)
-const label = computed(() => (props.round ? 'Versements confirmés' : 'Paiements confirmés'))
+const label = computed(() => (props.round ? t.value.progress.contributionsConfirmed : t.value.progress.paymentsConfirmed))
 </script>
 
 <template>
-  <section class="rounded-[1.25rem] bg-petrol-900 text-white p-5 sm:p-6" aria-label="Avancement">
+  <section class="rounded-[1.25rem] bg-petrol-900 text-white p-5 sm:p-6" :aria-label="t.progress.label">
     <p class="flex items-center gap-2 text-sm text-petrol-200">
       <AppIcon v-if="done" name="check" :size="18" class="text-emerald-300" />
-      {{ done ? 'Tout est réglé' : label }}
+      {{ done ? t.progress.allSettled : label }}
     </p>
     <p class="mt-1 font-display text-4xl font-bold tracking-tight amount">
-      {{ progress.confirmed }} <span class="text-petrol-300 text-2xl font-semibold">sur {{ progress.total }}</span>
+      {{ progress.confirmed }} <span class="text-petrol-300 text-2xl font-semibold">{{ t.progress.of(progress.total) }}</span>
     </p>
     <div
       class="mt-4 h-2 rounded-full bg-petrol-700 overflow-hidden"
@@ -31,7 +33,7 @@ const label = computed(() => (props.round ? 'Versements confirmés' : 'Paiements
       :aria-valuenow="progress.confirmed"
       aria-valuemin="0"
       :aria-valuemax="Math.max(progress.total, 1)"
-      :aria-valuetext="`${progress.confirmed} sur ${progress.total}`"
+      :aria-valuetext="t.progress.valueText(progress.confirmed, progress.total)"
     >
       <!-- Scaled, not sized: the fill grows on the GPU, once, on first paint. -->
       <div
@@ -41,7 +43,7 @@ const label = computed(() => (props.round ? 'Versements confirmés' : 'Paiements
       />
     </div>
     <p v-if="!done" class="mt-3 text-sm text-petrol-100">
-      {{ progress.pending }} en attente<template v-if="pendingAmount !== null">, soit <span class="amount font-semibold text-white">{{ formatAmount(pendingAmount, currency) }}</span></template>
+      {{ t.progress.pending(progress.pending) }}<template v-if="pendingAmount !== null">{{ t.progress.thatIs }}<span class="amount font-semibold text-white">{{ format.amount(pendingAmount, currency) }}</span></template>
     </p>
   </section>
 </template>

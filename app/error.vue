@@ -5,9 +5,10 @@ import type { NuxtError } from '#app'
 const props = defineProps<{ error: NuxtError }>()
 
 const notFound = computed(() => props.error.statusCode === 404)
+const t = useT()
 
 useSeoMeta({
-  title: () => (notFound.value ? 'Page introuvable' : 'Erreur'),
+  title: () => (notFound.value ? t.value.seo.notFound : t.value.seo.error),
   robots: 'noindex, nofollow',
 })
 </script>
@@ -18,14 +19,14 @@ useSeoMeta({
       <StateMessage
         v-if="notFound"
         :code="404"
-        title="Cette page n'existe pas"
-        text="Vérifie que le lien reçu est complet, ou demande-le à nouveau au groupe."
+        :title="t.errorPage.notFoundTitle"
+        :text="t.errorPage.notFoundText"
       />
       <StateMessage
         v-else
         :code="error.statusCode"
-        title="Quelque chose s'est mal passé"
-        text="Nous n'arrivons pas à afficher cette page. Réessaie dans quelques minutes."
+        :title="t.errorPage.crashTitle"
+        :text="t.errorPage.crashText"
       />
     </NuxtLayout>
   </UApp>

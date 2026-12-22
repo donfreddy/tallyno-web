@@ -1,14 +1,16 @@
 <script setup lang="ts">
-const { public: { marketingUrl } } = useRuntimeConfig()
-const installUrl = new URL('/telecharger/', marketingUrl).href
-const termsUrl = new URL('/conditions/', marketingUrl).href
-const privacyUrl = new URL('/confidentialite/', marketingUrl).href
+const t = useT()
+const marketing = useMarketingUrl()
+const homeUrl = computed(() => marketing('home'))
+const installUrl = computed(() => marketing('download'))
+const termsUrl = computed(() => marketing('terms'))
+const privacyUrl = computed(() => marketing('privacy'))
 const year = new Date().getFullYear()
 </script>
 
 <template>
   <div class="min-h-dvh flex flex-col">
-    <a href="#main" class="skip-link">Aller au contenu</a>
+    <a href="#main" class="skip-link">{{ t.layout.skipToContent }}</a>
 
     <!-- Same bar as the marketing site: translucent petrol, blurred, sticky. -->
     <header
@@ -16,16 +18,16 @@ const year = new Date().getFullYear()
     >
       <div class="max-w-xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
         <a
-          :href="marketingUrl"
+          :href="homeUrl"
           rel="noopener"
           class="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight"
-          aria-label="Tallyno, découvrir l'app"
+          :aria-label="t.layout.brandLabel"
         >
           <BrandMark :size="30" tone="light" />
           Tallyno
         </a>
         <a :href="installUrl" rel="noopener" class="btn btn-sm bg-white text-petrol-900 hover:bg-petrol-50">
-          Installer l'app
+          {{ t.layout.installApp }}
         </a>
       </div>
     </header>
@@ -38,15 +40,14 @@ const year = new Date().getFullYear()
       <div class="max-w-xl mx-auto px-5 pt-8 pb-10 text-sm text-ink-2">
         <p class="flex items-start gap-2.5 text-ink">
           <AppIcon name="shield" :size="20" class="shrink-0 text-petrol-600" />
-          <span><strong class="font-semibold">Tallyno ne détient ni ne transfère aucun fonds.</strong> L'argent passe
-            directement entre vous, par Mobile Money ou en espèces.</span>
+          <span><strong class="font-semibold">{{ t.layout.custodyStrong }}</strong> {{ t.layout.custodyRest }}</span>
         </p>
-        <nav aria-label="Liens Tallyno" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
-          <a :href="marketingUrl" rel="noopener" class="text-petrol-700 hover:text-petrol-900">Découvrir Tallyno</a>
-          <a :href="termsUrl" rel="noopener" class="hover:text-ink">Conditions</a>
-          <a :href="privacyUrl" rel="noopener" class="hover:text-ink">Confidentialité</a>
+        <nav :aria-label="t.layout.footerNav" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
+          <a :href="homeUrl" rel="noopener" class="text-petrol-700 hover:text-petrol-900">{{ t.layout.discover }}</a>
+          <a :href="termsUrl" rel="noopener" class="hover:text-ink">{{ t.layout.terms }}</a>
+          <a :href="privacyUrl" rel="noopener" class="hover:text-ink">{{ t.layout.privacy }}</a>
         </nav>
-        <p class="mt-4 text-xs">© {{ year }} Tallyno, un produit Lehmora Labs.</p>
+        <p class="mt-4 text-xs">{{ t.layout.copyright(year) }}</p>
       </div>
     </footer>
   </div>

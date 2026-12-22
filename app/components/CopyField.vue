@@ -3,6 +3,7 @@
 const props = defineProps<{ label: string; display: string; value: string }>()
 
 const copied = ref(false)
+const t = useT()
 
 async function copy() {
   try {
@@ -29,7 +30,7 @@ async function copy() {
       @click="copy"
     >
       <AppIcon :name="copied ? 'check' : 'copy'" :size="18" />
-      <span aria-live="polite">{{ copied ? 'Copié' : 'Copier' }}</span>
+      <span aria-live="polite">{{ copied ? t.common.copied : t.common.copy }}</span>
     </button>
   </div>
 </template>

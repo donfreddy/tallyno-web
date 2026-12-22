@@ -1,9 +1,10 @@
 <script setup lang="ts">
 const { public: { siteUrl } } = useRuntimeConfig()
+const t = useT()
 
 useSeoMeta({
-  title: 'Récap partagé',
-  description: 'Le récap d\'une dépense ou d\'une tontine partagé avec Tallyno.',
+  title: () => t.value.seo.title,
+  description: () => t.value.seo.description,
   ogImage: new URL('/og-default.png', siteUrl).href,
   ogSiteName: 'Tallyno',
   robots: 'noindex, nofollow',

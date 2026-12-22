@@ -3,6 +3,8 @@ const route = useRoute()
 const token = route.params.token as string
 const { getGroupSummary } = useSummary()
 const { public: { siteUrl } } = useRuntimeConfig()
+const t = useT()
+const format = useFormat()
 
 const { data: group, pending, error } = await useAsyncData(`group-${token}`, () => getGroupSummary(token))
 
@@ -11,16 +13,18 @@ const showBalances = computed(() => (group.value?.level ?? 'SOCIAL') !== 'SOCIAL
 const shareUrl = computed(() => group.value?.shareUrl ?? new URL(`/g/${token}`, siteUrl).href)
 
 function balanceLabel(balance: number) {
-  if (balance > 0) return 'À recevoir'
-  if (balance < 0) return 'Doit encore payer'
-  return 'À jour'
+  if (balance > 0) return t.value.group.toBePaidBack
+  if (balance < 0) return t.value.group.stillToPay
+  return t.value.group.upToDate
 }
 
 useSeoMeta({
-  title: () => (group.value ? `Bilan, ${group.value.groupName}` : 'Bilan'),
-  ogTitle: () => (group.value ? `Bilan du groupe ${group.value.groupName}` : 'Récap Tallyno'),
+  title: () => (group.value ? t.value.group.seoTitle(group.value.groupName) : t.value.group.seoFallback),
+  ogTitle: () => (group.value ? t.value.group.ogTitle(group.value.groupName) : t.value.seo.recapTallyno),
   ogDescription: () =>
-    group.value ? `${formatAmount(group.value.totalExpenses, group.value.currency)} de dépenses, ${group.value.memberCount} ${group.value.memberCount > 1 ? 'membres' : 'membre'}` : '',
+    group.value
+      ? t.value.group.ogDescription(format.amount(group.value.totalExpenses, group.value.currency), group.value.memberCount)
+      : '',
 })
 </script>
 
@@ -30,31 +34,31 @@ useSeoMeta({
 
   <div v-else class="space-y-6">
     <header>
-      <p class="text-sm font-semibold text-petrol-700">Bilan du groupe</p>
+      <p class="text-sm font-semibold text-petrol-700">{{ t.group.eyebrow }}</p>
       <h1 class="mt-1 text-4xl font-bold tracking-tight">{{ group.groupName }}</h1>
       <p class="mt-2 text-ink-2">
-        {{ group.memberCount }} {{ group.memberCount > 1 ? 'membres' : 'membre' }},
-        <span class="amount font-semibold text-ink">{{ formatAmount(group.totalExpenses, group.currency) }}</span>
-        de dépenses.
+        {{ t.group.members(group.memberCount) }},
+        <span class="amount font-semibold text-ink">{{ format.amount(group.totalExpenses, group.currency) }}</span>
+        {{ t.group.inExpenses }}
       </p>
     </header>
 
     <section v-if="showBalances && group.simplifiedDebts.length" class="rounded-[1.25rem] bg-petrol-900 text-white p-5 sm:p-6">
-      <h2 class="text-sm text-petrol-200">Pour que tout le monde soit à jour</h2>
+      <h2 class="text-sm text-petrol-200">{{ t.group.settleTitle }}</h2>
       <ul class="mt-3 space-y-2.5">
         <li v-for="(d, i) in group.simplifiedDebts" :key="i" class="flex items-baseline justify-between gap-3 border-t border-white/10 pt-2.5 first:border-0 first:pt-0">
           <span class="min-w-0">
-            <strong>{{ d.fromName }}</strong> <span class="text-petrol-200">paie</span> <strong>{{ d.toName }}</strong>
+            <strong>{{ d.fromName }}</strong> <span class="text-petrol-200">{{ t.group.pays }}</span> <strong>{{ d.toName }}</strong>
           </span>
-          <span class="amount font-display text-lg font-bold">{{ formatAmount(d.amount, group.currency) }}</span>
+          <span class="amount font-display text-lg font-bold">{{ format.amount(d.amount, group.currency) }}</span>
         </li>
       </ul>
-      <p class="mt-4 text-sm text-petrol-200">Le minimum de transferts pour solder le groupe.</p>
+      <p class="mt-4 text-sm text-petrol-200">{{ t.group.fewestTransfers }}</p>
     </section>
 
     <section v-else-if="showBalances" class="flex items-center gap-2.5 rounded-[1.25rem] bg-emerald-50 border border-emerald-200 p-5 text-emerald-900">
       <AppIcon name="check" :size="22" class="shrink-0 text-settled" />
-      <p class="font-semibold">Tout le monde est à jour.</p>
+      <p class="font-semibold">{{ t.group.everyoneSettled }}</p>
     </section>
 
     <ul class="surface divide-y divide-line">
@@ -71,20 +75,20 @@ useSeoMeta({
           class="amount font-semibold"
           :class="m.balance > 0 ? 'text-emerald-700' : 'text-ink'"
         >
-          {{ m.balance > 0 ? '+' : '' }}{{ formatAmount(m.balance, group.currency) }}
+          {{ m.balance > 0 ? '+' : '' }}{{ format.amount(m.balance, group.currency) }}
         </span>
       </li>
     </ul>
 
     <p v-if="!showBalances" class="text-sm text-ink-2">
-      Ce lien montre les membres du groupe, pas les soldes. Les soldes de chacun sont dans l'app Tallyno.
+      {{ t.group.socialNote }}
     </p>
 
     <section v-if="group.shareText">
-      <h2 class="mb-3 text-lg font-bold">Partager ce bilan</h2>
-      <ShareSummary :share-url="shareUrl" :share-text="group.shareText" label="Envoyer dans le groupe" />
+      <h2 class="mb-3 text-lg font-bold">{{ t.group.shareTitle }}</h2>
+      <ShareSummary :share-url="shareUrl" :share-text="group.shareText" :label="t.common.sendToGroup" />
     </section>
 
-    <InstallCta text="Avec l'app, tu ajoutes les dépenses et tu suis tous tes groupes." />
+    <InstallCta :text="t.group.installCta" />
   </div>
 </template>

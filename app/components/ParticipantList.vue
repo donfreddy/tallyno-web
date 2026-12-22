@@ -3,6 +3,7 @@ import type { RecapParticipant } from '~/types/summary'
 
 /** Names with their status and amount: DETAILED links only. */
 defineProps<{ participants: RecapParticipant[]; currency: string }>()
+const format = useFormat()
 </script>
 
 <template>
@@ -14,7 +15,7 @@ defineProps<{ participants: RecapParticipant[]; currency: string }>()
         <StatusLabel :settled="p.settled === true" />
       </span>
       <span v-if="typeof p.amount === 'number'" class="amount font-semibold">
-        {{ formatAmount(p.amount, currency) }}
+        {{ format.amount(p.amount, currency) }}
       </span>
     </li>
   </ul>

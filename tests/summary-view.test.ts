@@ -6,7 +6,6 @@ import {
   isRound,
   listsPaymentStatusByName,
   myPartState,
-  payLinkLabel,
 } from '../app/utils/summary-view'
 import type { RecapParticipant } from '../app/types/summary'
 
@@ -80,14 +79,6 @@ describe('myPartState', () => {
     expect(myPartState({ ...personal, me: me('Joël', true, 6400) })).toBe('settled')
     // Its participant is gone: no picker to fall back on.
     expect(myPartState(personal)).toBe('no-amounts')
-  })
-})
-
-describe('payLinkLabel', () => {
-  it('a SOCIAL link promises how to pay, never a part it cannot show', () => {
-    expect(payLinkLabel('SOCIAL', false)).toBe('Comment payer')
-    expect(payLinkLabel('SOCIAL', true)).toBe('Comment payer mon versement')
-    expect(payLinkLabel('DETAILED', false)).toBe('Voir ma part et comment payer')
   })
 })
 

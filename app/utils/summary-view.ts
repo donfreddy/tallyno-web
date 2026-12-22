@@ -11,15 +11,6 @@ export function listsPaymentStatusByName(level: SummaryLevel): boolean {
   return level === 'DETAILED'
 }
 
-/**
- * The link to the personal page. A SOCIAL link carries no one's amount:
- * it only promises how to pay, not "my part".
- */
-export function payLinkLabel(level: SummaryLevel, round: boolean): string {
-  if (level === 'SOCIAL') return round ? 'Comment payer mon versement' : 'Comment payer'
-  return round ? 'Voir mon versement et comment payer' : 'Voir ma part et comment payer'
-}
-
 export function isRound(expense: Pick<ExpenseRecap, 'round'>): boolean {
   return expense.round !== null
 }
