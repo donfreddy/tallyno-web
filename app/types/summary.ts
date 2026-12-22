@@ -42,6 +42,13 @@ export interface PublicExpenseSummary {
   } | null
   participants: PublicParticipant[]
   myPart: PublicParticipant | null
+  /**
+   * Counted by the API at every level, the payer left out (they advanced
+   * the money). Older API builds did not send it.
+   */
+  progress?: { confirmed: number; pending: number; total: number }
+  /** Sum still due, DETAILED only (null otherwise). Older API builds did not send it. */
+  pendingAmount?: number | null
   /** True when the PRIVATE level needs the viewer to identify themselves. */
   requiresViewerName: boolean
   /** A personal PRIVATE link: myPart comes from the link, no name asked. */

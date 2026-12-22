@@ -13,8 +13,11 @@ import type {
  * boundary.
  */
 export function toExpenseRecap(raw: PublicExpenseSummary, viewerNotFound = false): ExpenseRecap {
+  // The API counts the progress itself, at every level and without the
+  // payer; a SOCIAL link sends no participant to count from.
   const confirmed = raw.participants.filter(p => p.settled).length
-  const progress = { confirmed, pending: raw.participants.length - confirmed, total: raw.participants.length }
+  const progress = raw.progress
+    ?? { confirmed, pending: raw.participants.length - confirmed, total: raw.participants.length }
 
   let participants: RecapParticipant[]
   let pendingAmount: number | null = null
@@ -22,9 +25,11 @@ export function toExpenseRecap(raw: PublicExpenseSummary, viewerNotFound = false
   if (raw.level === 'DETAILED') {
     participants = raw.participants.map(p => ({ ...p }))
     const pending = raw.participants.filter(p => !p.settled)
-    pendingAmount = pending.every(p => typeof p.amount === 'number')
-      ? pending.reduce((sum, p) => sum + (p.amount as number), 0)
-      : null
+    pendingAmount = raw.pendingAmount !== undefined
+      ? raw.pendingAmount
+      : pending.every(p => typeof p.amount === 'number')
+        ? pending.reduce((sum, p) => sum + (p.amount as number), 0)
+        : null
   }
   else if (raw.level === 'PRIVATE') {
     // Names only, for the "who are you" picker: no status, no amount.
@@ -50,6 +55,44 @@ export function toGroupRecap(raw: PublicGroupSummary): GroupRecap {
     shareText: '',
     whatsappLink: '',
   }
+}
+
+/**
+ * The URL of a public endpoint of tallyno-api. The API serves everything
+ * under /v1 (it was /api/v1 before 2026-11-19), so the base is taken with
+ * or without that prefix: `https://api.tallyno.com`, `.../v1/`, `.../api/v1`.
+ */
+export function publicApiUrl(apiBase: string, path: string): string {
+  const root = apiBase.trim().replace(/\/+$/, '').replace(/\/(?:api\/)?v1$/, '')
+  return `${root}/v1/public/${path}`
+}
+
+/**
+ * Why a call to the API failed, for the server log: its status, or the
+ * network error code (ECONNREFUSED when NUXT_API_BASE is missing and the
+ * call goes to localhost), and the host called. Never the full URL, which
+ * carries the token.
+ */
+export function describeUpstreamFailure(e: unknown, apiBase: string): string {
+  const err = e as { response?: { status?: number } }
+  // fetch wraps the network error: FetchError, then TypeError, then the code.
+  let code: string | undefined
+  for (let c = e as { code?: unknown, cause?: unknown } | undefined, depth = 0; c && depth < 5; depth++) {
+    if (typeof c.code === 'string') {
+      code = c.code
+      break
+    }
+    c = c.cause as typeof c
+  }
+  const what = err?.response?.status ? `status ${err.response.status}` : (code ?? 'no response')
+  let host = 'invalid NUXT_API_BASE'
+  try {
+    host = new URL(apiBase).host
+  }
+  catch {
+    // keep the placeholder
+  }
+  return `tallyno-api call failed (${what}) on ${host}`
 }
 
 /** Short share tokens from tallyno-api (12 hex chars today); anything else is a 404. */

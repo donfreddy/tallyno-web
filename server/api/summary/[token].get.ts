@@ -1,5 +1,12 @@
 import type { PublicExpenseSummary } from '../../../app/types/summary'
-import { isPlausibleToken, toExpenseRecap, upstreamError, upstreamStatus } from '../../utils/recap'
+import {
+  describeUpstreamFailure,
+  isPlausibleToken,
+  publicApiUrl,
+  toExpenseRecap,
+  upstreamError,
+  upstreamStatus,
+} from '../../utils/recap'
 
 export default defineEventHandler(async (event) => {
   const { apiBase } = useRuntimeConfig()
@@ -8,7 +15,13 @@ export default defineEventHandler(async (event) => {
 
   const query = getQuery(event)
   const viewerName = typeof query.viewerName === 'string' && query.viewerName ? query.viewerName.slice(0, 80) : null
-  const url = `${apiBase}/api/v1/public/summary/${encodeURIComponent(token)}`
+  const url = publicApiUrl(apiBase, `summary/${encodeURIComponent(token)}`)
+  const fail = (e: unknown) => {
+    const status = upstreamStatus(e)
+    // 404 and 410 are the link's own answer; anything else is ours to fix.
+    if (status !== 404 && status !== 410) console.error(describeUpstreamFailure(e, apiBase))
+    return createError(upstreamError(e))
+  }
 
   try {
     const raw = await $fetch<PublicExpenseSummary>(url, { query: viewerName ? { viewerName } : undefined })
@@ -21,9 +34,9 @@ export default defineEventHandler(async (event) => {
         return toExpenseRecap(await $fetch<PublicExpenseSummary>(url), true)
       }
       catch (retry) {
-        throw createError(upstreamError(retry))
+        throw fail(retry)
       }
     }
-    throw createError(upstreamError(e))
+    throw fail(e)
   }
 })

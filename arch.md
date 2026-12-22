@@ -4,8 +4,8 @@
 tallyno-web/                     Nuxt 4 + Nuxt UI + Tailwind 4
 ├── nuxt.config.ts               runtime config, security headers, SSR route rules
 ├── server/
-│   ├── api/summary/[token].get.ts  proxy to GET /api/v1/public/summary/:token (?viewerName=)
-│   ├── api/groups/[token].get.ts   proxy to GET /api/v1/public/groups/:token
+│   ├── api/summary/[token].get.ts  proxy to GET /v1/public/summary/:token (?viewerName=)
+│   ├── api/groups/[token].get.ts   proxy to GET /v1/public/groups/:token
 │   └── utils/recap.ts              filters by level, maps errors (tests/recap.test.ts)
 └── app/
     ├── pages/
