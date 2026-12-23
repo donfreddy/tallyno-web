@@ -150,7 +150,7 @@ export type Messages = typeof fr
 const en: Messages = {
   seo: {
     title: 'Shared summary',
-    description: 'The summary of an expense or a tontine, shared with Tallyno.',
+    description: 'The summary of an expense or a njangi, shared with Tallyno.',
     recap: 'Summary',
     recapTallyno: 'Tallyno summary',
     notFound: 'Page not found',
@@ -249,7 +249,7 @@ const en: Messages = {
     settled: 'All settled: your payment is confirmed.',
     owes: payer => `You still have to pay ${payer}.`,
     afterPayRound: recipient =>
-      `Once you've paid, tell ${recipient} or the organiser of the tontine: your payment gets confirmed in Tallyno.`,
+      `Once you've paid, tell ${recipient} or the organiser of the njangi: your payment gets confirmed in Tallyno.`,
     afterPayExpense: payer => `Once you've paid, tell ${payer}: ${payer} confirms it in Tallyno.`,
     declareInApp: 'With the app, you say you\'ve paid yourself.',
     notMe: 'That\'s not me',
