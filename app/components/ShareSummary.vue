@@ -27,6 +27,8 @@ async function copyLink() {
       :href="waLink"
       target="_blank"
       rel="noopener noreferrer"
+      data-track="share_click"
+      data-target="whatsapp"
       class="btn w-full bg-[#17803f] hover:bg-[#146c35] text-white"
     >
       <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -38,6 +40,8 @@ async function copyLink() {
       type="button"
       class="btn btn-quiet w-full"
       :class="copied && 'text-settled'"
+      data-track="share_click"
+      data-target="copy"
       @click="copyLink"
     >
       <AppIcon :name="copied ? 'check' : 'link'" :size="20" />

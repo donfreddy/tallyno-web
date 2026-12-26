@@ -2,7 +2,7 @@
 const t = useT()
 const marketing = useMarketingUrl()
 const homeUrl = computed(() => marketing('home'))
-const installUrl = computed(() => marketing('download'))
+const installUrl = computed(() => withProvenance(marketing('download'), 'web'))
 const termsUrl = computed(() => marketing('terms'))
 const privacyUrl = computed(() => marketing('privacy'))
 const year = new Date().getFullYear()
@@ -26,7 +26,7 @@ const year = new Date().getFullYear()
           <BrandMark :size="30" tone="light" />
           Tallyno
         </a>
-        <a :href="installUrl" rel="noopener" class="btn btn-sm bg-white text-petrol-900 hover:bg-petrol-50">
+        <a :href="installUrl" rel="noopener" data-track="cta_click" data-pos="header" data-target="download" class="btn btn-sm bg-white text-petrol-900 hover:bg-petrol-50">
           {{ t.layout.installApp }}
         </a>
       </div>

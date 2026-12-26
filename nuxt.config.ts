@@ -57,6 +57,10 @@ export default defineNuxtConfig({
       siteUrl: 'https://app.tallyno.com',
       // Marketing site: the root of this app redirects there.
       marketingUrl: 'https://tallyno.com',
+      // Page analytics (plugins/analytics.client.ts): off while the key is
+      // empty. Set NUXT_PUBLIC_POSTHOG_KEY (and NUXT_PUBLIC_POSTHOG_HOST).
+      posthogKey: '',
+      posthogHost: 'https://us.i.posthog.com',
     },
   },
 })
