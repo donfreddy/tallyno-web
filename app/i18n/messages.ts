@@ -115,13 +115,28 @@ const fr = {
     isPayer: 'Rien à payer : c\'est toi qui as avancé cette dépense.',
     settled: 'C\'est réglé : ton paiement est confirmé.',
     owes: (payer: string) => `Tu dois encore payer ${payer}.`,
-    afterPayRound: (recipient: string) =>
-      `Une fois payé, préviens ${recipient} ou l'organisateur de la tontine : ton paiement est confirmé dans Tallyno.`,
-    afterPayExpense: (payer: string) => `Une fois payé, préviens ${payer} : c'est ${payer} qui confirme dans Tallyno.`,
-    declareInApp: 'Avec l\'app, tu déclares ton paiement toi-même.',
     notMe: 'Ce n\'est pas moi',
     socialNote: (payer: string) =>
-      `Ce lien montre l'avancement du groupe, pas la part de chacun. Ton montant est dans l'app Tallyno, ou demande ton lien personnel à ${payer}.`,
+      `Ce lien montre l'avancement du groupe, pas ta part. Demande ton montant à ${payer}, ou installe Tallyno pour le voir.`,
+    /** Once the person owes: the next payment, declared without waiting for anyone. */
+    installCtaOwes: 'La prochaine fois, déclare ton paiement toi-même, sans attendre personne.',
+  },
+  /**
+   * Telling the payee, right under the payment details. An expense's
+   * payee is the person who advanced it, on their own number. A round's
+   * number may be the treasurer's: no name, and WhatsApp asks for the chat.
+   */
+  tell: {
+    question: (payee: string) => `C'est payé ? Dis-le à ${payee} : c'est ${payee} qui confirme.`,
+    questionRound: 'C\'est envoyé ? Dis-le sur WhatsApp : ton versement sera confirmé dans Tallyno.',
+    button: (payee: string) => `Prévenir ${payee} sur WhatsApp`,
+    buttonRound: 'Le dire sur WhatsApp',
+    copy: 'Copier le message',
+    copied: 'Message copié',
+    expense: (payee: string, description: string, amount: string | null) =>
+      `Bonjour ${payee}, j'ai payé ma part${amount ? ` de ${amount}` : ''} pour « ${description} ». Tu peux confirmer dans Tallyno ?`,
+    round: (round: number, group: string, amount: string | null) =>
+      `Bonjour, j'ai envoyé mon versement${amount ? ` de ${amount}` : ''} pour le tour ${round} de « ${group} ». Tu peux confirmer dans Tallyno ?`,
   },
   group: {
     seoTitle: (group: string) => `Bilan, ${group}`,
@@ -248,13 +263,22 @@ const en: Messages = {
     isPayer: 'Nothing to pay: you paid for this expense.',
     settled: 'All settled: your payment is confirmed.',
     owes: payer => `You still have to pay ${payer}.`,
-    afterPayRound: recipient =>
-      `Once you've paid, tell ${recipient} or the organiser of the njangi: your payment gets confirmed in Tallyno.`,
-    afterPayExpense: payer => `Once you've paid, tell ${payer}: ${payer} confirms it in Tallyno.`,
-    declareInApp: 'With the app, you say you\'ve paid yourself.',
     notMe: 'That\'s not me',
     socialNote: payer =>
-      `This link shows how the group is doing, not each person's share. Your amount is in the Tallyno app, or ask ${payer} for your personal link.`,
+      `This link shows how the group is doing, not your share. Ask ${payer} for your amount, or get Tallyno to see it.`,
+    installCtaOwes: 'Next time, say you\'ve paid yourself, without waiting for anyone.',
+  },
+  tell: {
+    question: payee => `Paid? Tell ${payee}: ${payee} confirms it.`,
+    questionRound: 'Sent? Say so on WhatsApp: your contribution gets confirmed in Tallyno.',
+    button: payee => `Tell ${payee} on WhatsApp`,
+    buttonRound: 'Say so on WhatsApp',
+    copy: 'Copy the message',
+    copied: 'Message copied',
+    expense: (payee, description, amount) =>
+      `Hi ${payee}, I've paid my share${amount ? ` of ${amount}` : ''} for "${description}". Can you confirm it in Tallyno?`,
+    round: (round, group, amount) =>
+      `Hi, I've sent my contribution${amount ? ` of ${amount}` : ''} for round ${round} of "${group}". Can you confirm it in Tallyno?`,
   },
   group: {
     seoTitle: group => `Summary, ${group}`,

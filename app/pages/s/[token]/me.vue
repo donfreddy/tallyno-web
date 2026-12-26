@@ -114,10 +114,14 @@ useSeoMeta({
           :amount="me.amount"
           :currency="expense.currency"
         />
-        <p class="text-sm text-ink-2">
-          {{ round ? t.me.afterPayRound(expense.payerName) : t.me.afterPayExpense(expense.payerName) }}
-          {{ t.me.declareInApp }}
-        </p>
+        <TellPayee
+          v-if="expense.payeePhone"
+          :payee-name="expense.payerName"
+          :payee-phone="expense.payeePhone"
+          :amount="me.amount != null ? format.amount(me.amount, expense.currency) : null"
+          :description="expense.description"
+          :round="round ? { number: expense.round!.roundNumber, group: expense.groupName } : null"
+        />
       </template>
 
       <p v-if="!expense.personal" class="text-sm">
@@ -141,6 +145,6 @@ useSeoMeta({
       </p>
     </template>
 
-    <InstallCta :text="t.expense.installCta" />
+    <InstallCta :text="state === 'owes' ? t.me.installCtaOwes : t.expense.installCta" />
   </div>
 </template>

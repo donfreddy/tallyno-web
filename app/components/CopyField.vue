@@ -18,7 +18,7 @@ async function copy() {
 </script>
 
 <template>
-  <div class="flex items-center justify-between gap-3 py-3.5">
+  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-3.5">
     <div class="min-w-0">
       <p class="text-sm text-ink-2">{{ label }}</p>
       <p class="amount font-display text-xl font-bold tracking-tight">{{ display }}</p>

@@ -60,6 +60,35 @@ export function formatPhone(raw: string): string {
   return `+237 ${n.slice(0, 3)} ${n.slice(3, 5)} ${n.slice(5, 7)} ${n.slice(7, 9)}`
 }
 
+/**
+ * The number a wa.me link takes: country code and digits, no "+". Cameroon
+ * numbers may come without their code; anything else needs one. Null when
+ * [raw] cannot be a phone number.
+ */
+export function whatsappNumber(raw: string | null | undefined): string | null {
+  const compact = (raw ?? '').replace(/[\s.()-]/g, '')
+  const cameroon = CAMEROON.exec(compact)
+  if (cameroon) return `237${cameroon[1]}`
+  const international = /^(?:\+|00)([1-9]\d{7,14})$/.exec(compact)
+  return international ? international[1]! : null
+}
+
+/**
+ * A WhatsApp link with [message] ready to send: to [phone] when it can be
+ * one, else to no one (the person picks the chat). A line break or a run of
+ * spaces in the message becomes one space.
+ */
+export function whatsappMessageUrl(phone: string | null, message: string): string {
+  const number = whatsappNumber(phone)
+  const text = encodeURIComponent(message.replace(/\s+/g, ' ').trim())
+  return number ? `https://wa.me/${number}?text=${text}` : `https://wa.me/?text=${text}`
+}
+
+/** The first word of a name, for a greeting: "Fatou Ndiaye" says "Fatou". */
+export function firstName(name: string): string {
+  return name.trim().split(/\s+/)[0] || name
+}
+
 /** What Mobile Money apps accept: the 9 local digits for Cameroon numbers. */
 export function dialablePhone(raw: string): string {
   const compact = raw.replace(/[\s.-]/g, '')
