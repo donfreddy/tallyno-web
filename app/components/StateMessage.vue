@@ -3,7 +3,7 @@
 defineProps<{ title: string; text: string; code?: number }>()
 const t = useT()
 const marketing = useMarketingUrl()
-const installUrl = computed(() => marketing('download'))
+const installUrl = computed(() => withProvenance(marketing('download'), 'web'))
 const homeUrl = computed(() => marketing('home'))
 // On Android the app can be opened when installed; elsewhere this is only
 // a download link, and says so.
@@ -19,7 +19,7 @@ const appLabel = computed(() => (isAndroid.value ? t.value.common.openInApp : t.
     <h1 class="mt-2 text-3xl font-bold tracking-tight">{{ title }}</h1>
     <p class="mt-3 text-ink-2 max-w-sm mx-auto">{{ text }}</p>
     <div class="mt-7 grid gap-2 sm:flex sm:justify-center">
-      <a :href="appUrl" rel="noopener" class="btn btn-primary">{{ appLabel }}</a>
+      <a :href="appUrl" rel="noopener" data-track="open_app_click" data-pos="broken_link" :data-target="isAndroid ? 'app' : 'download'" class="btn btn-primary">{{ appLabel }}</a>
       <a :href="homeUrl" rel="noopener" class="btn btn-quiet">{{ t.layout.discover }}</a>
     </div>
   </section>
