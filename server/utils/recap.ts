@@ -8,9 +8,9 @@ import type {
 
 /**
  * Filters a public summary down to what its token level allows, before it
- * reaches the browser (SSR payload included). tallyno-api returns every
- * participant's status at every level; until it filters itself, this is the
- * boundary.
+ * reaches the browser (SSR payload included). tallyno-api filters by level
+ * itself; this second pass keeps the page safe if an API build ever sends
+ * more than the level grants.
  */
 export function toExpenseRecap(raw: PublicExpenseSummary, viewerNotFound = false): ExpenseRecap {
   // The API counts the progress itself, at every level and without the
@@ -51,7 +51,8 @@ export function toGroupRecap(raw: PublicGroupSummary): GroupRecap {
     ...raw,
     members: raw.members.map(m => ({ id: m.id, name: m.name })),
     simplifiedDebts: [],
-    // The API's SOCIAL group text still lists "X -> Y : amount": not relayed.
+    // The API's SOCIAL text names nobody; older builds listed "X -> Y :
+    // amount", so it is still not relayed.
     shareText: '',
     whatsappLink: '',
   }

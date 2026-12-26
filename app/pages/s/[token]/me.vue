@@ -71,8 +71,9 @@ useSeoMeta({
       </p>
       <h2 class="text-2xl font-bold">{{ t.me.whoAreYou }}</h2>
       <p class="mt-1 text-ink-2">{{ t.me.pickName }}</p>
-      <ul class="mt-3 grid gap-2">
-        <li v-for="p in expense.participants" :key="p.id">
+      <!-- One column that never grows past the screen: a long name is cut. -->
+      <ul class="mt-3 grid grid-cols-1 gap-2">
+        <li v-for="p in expense.participants" :key="p.id" class="min-w-0">
           <button
             type="button"
             class="surface tappable w-full flex items-center gap-3 px-4 py-3 text-left font-semibold"

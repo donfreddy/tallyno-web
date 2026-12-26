@@ -20,9 +20,9 @@ Links expire after 7 days (HTTP 410). Visibility follows the token level set in 
 - `DETAILED`: every name, status and amount;
 - `PRIVATE`: names for the picker, then only the chosen person's amount.
 
-tallyno-api returns every participant's status at every level, so the filtering happens in this app's server
-(`server/utils/recap.ts`) before anything reaches the browser, SSR payload included. The page rules live in
-`app/utils/summary-view.ts`. Both are unit tested.
+tallyno-api filters by level itself (`public-summary.service.ts`). This app's server filters its answer again
+(`server/utils/recap.ts`) before anything reaches the browser, SSR payload included, so an older or faulty API build
+never shows more than the link allows. The page rules live in `app/utils/summary-view.ts`. Both are unit tested.
 
 The name on PRIVATE and DETAILED links is self-declared: anyone holding the link can pick any name. The link itself is
 the access control.

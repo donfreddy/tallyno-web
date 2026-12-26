@@ -6,8 +6,9 @@ export type SummaryLevel = 'SOCIAL' | 'DETAILED' | 'PRIVATE'
 export interface PublicParticipant {
   id: string
   name: string
-  settled: boolean
-  /** Present only when the token level grants amounts (DETAILED or PRIVATE). */
+  /** Absent from the names of a PRIVATE link's picker. */
+  settled?: boolean
+  /** DETAILED participants, and myPart on a PRIVATE link. */
   amount?: number
   /** True for the participant matching ?viewerName=. */
   isMe?: boolean
@@ -79,8 +80,10 @@ export interface PublicGroupSummary {
 }
 
 // ── What this app's server hands to the pages (server/utils/recap.ts) ─────
-// The raw API answer is never sent to the browser: it carries every
-// participant's status even on SOCIAL links. These are the filtered shapes.
+// tallyno-api already drops what a level does not grant
+// (public-summary.service.ts). The server filters its answer again before
+// it reaches the browser, SSR payload included, so an older or faulty API
+// build never shows more than the link allows. These are the filtered shapes.
 
 export interface RecapProgress {
   confirmed: number
