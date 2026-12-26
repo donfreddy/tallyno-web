@@ -55,4 +55,33 @@ describe('messages', () => {
     expect(MESSAGES.en.expense.payLink('SOCIAL', true)).toBe('How to pay my contribution')
     expect(MESSAGES.en.expense.payLink('PRIVATE', false)).toBe('See my share and how to pay')
   })
+
+  it('says it is paid with the amount when known, without it otherwise', () => {
+    expect(MESSAGES.fr.tell.expense('Paul', 'Restaurant « Le Biniou »', '6 000 FCFA'))
+      .toBe('Bonjour Paul, j\'ai payé ma part de 6 000 FCFA pour « Restaurant « Le Biniou » ». Tu peux confirmer dans Tallyno ?')
+    expect(MESSAGES.fr.tell.expense('Paul', 'Courses', null))
+      .toBe('Bonjour Paul, j\'ai payé ma part pour « Courses ». Tu peux confirmer dans Tallyno ?')
+    expect(MESSAGES.en.tell.expense('Paul', 'Lunch', '6,000 FCFA'))
+      .toBe('Hi Paul, I\'ve paid my share of 6,000 FCFA for "Lunch". Can you confirm it in Tallyno?')
+    expect(MESSAGES.en.tell.expense('Paul', 'Lunch', null))
+      .toBe('Hi Paul, I\'ve paid my share for "Lunch". Can you confirm it in Tallyno?')
+  })
+
+  it('names no one in a round message: the number may not be the beneficiary\'s', () => {
+    expect(MESSAGES.fr.tell.round(5, 'Les Amis', '25 000 FCFA'))
+      .toBe('Bonjour, j\'ai envoyé mon versement de 25 000 FCFA pour le tour 5 de « Les Amis ». Tu peux confirmer dans Tallyno ?')
+    expect(MESSAGES.fr.tell.round(5, 'Les Amis', null))
+      .toBe('Bonjour, j\'ai envoyé mon versement pour le tour 5 de « Les Amis ». Tu peux confirmer dans Tallyno ?')
+    expect(MESSAGES.en.tell.round(5, 'Les Amis', '25,000 FCFA'))
+      .toBe('Hi, I\'ve sent my contribution of 25,000 FCFA for round 5 of "Les Amis". Can you confirm it in Tallyno?')
+    expect(MESSAGES.en.tell.round(5, 'Les Amis', null))
+      .toBe('Hi, I\'ve sent my contribution for round 5 of "Les Amis". Can you confirm it in Tallyno?')
+  })
+
+  it('a SOCIAL page sends the viewer to the payee for their amount', () => {
+    expect(MESSAGES.fr.me.socialNote('Paul'))
+      .toBe('Ce lien montre l\'avancement du groupe, pas ta part. Demande ton montant à Paul, ou installe Tallyno pour le voir.')
+    expect(MESSAGES.en.me.socialNote('Paul'))
+      .toBe('This link shows how the group is doing, not your share. Ask Paul for your amount, or get Tallyno to see it.')
+  })
 })
