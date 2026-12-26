@@ -8,6 +8,11 @@ const format = useFormat()
 
 const { data: group, pending, error } = await useAsyncData(`group-${token}`, () => getGroupSummary(token))
 
+const linkLevel = useLinkLevel()
+watchEffect(() => {
+  linkLevel.value = group.value?.level ?? null
+})
+
 // SOCIAL hides balances: the API omits them, the page says so instead of showing zeros.
 const showBalances = computed(() => (group.value?.level ?? 'SOCIAL') !== 'SOCIAL')
 const shareUrl = computed(() => group.value?.shareUrl ?? new URL(`/g/${token}`, siteUrl).href)

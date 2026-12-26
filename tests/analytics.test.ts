@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { captureBody, provenance, referringDomain, trackedPath, withProvenance } from '../app/utils/analytics'
+import { captureBody, provenance, referringDomain, trackedLevel, trackedPath, withProvenance } from '../app/utils/analytics'
 
 describe('trackedPath', () => {
   it('never sends a recap token', () => {
@@ -65,5 +65,20 @@ describe('withProvenance', () => {
   it('marks a marketing link as coming from a recap page', () => {
     expect(withProvenance('https://tallyno.com/telecharger/', 'web')).toBe('https://tallyno.com/telecharger/?via=web')
     expect(withProvenance('https://tallyno.com/en/download/?lang=en', 'web')).toBe('https://tallyno.com/en/download/?lang=en&via=web')
+  })
+})
+
+describe('trackedLevel', () => {
+  it('sends the three API levels in lower case', () => {
+    expect(trackedLevel('SOCIAL')).toBe('social')
+    expect(trackedLevel('DETAILED')).toBe('detailed')
+    expect(trackedLevel('PRIVATE')).toBe('private')
+  })
+
+  it('sends nothing for anything else', () => {
+    expect(trackedLevel(null)).toBeNull()
+    expect(trackedLevel('private')).toBeNull()
+    expect(trackedLevel('PrivTok123')).toBeNull()
+    expect(trackedLevel({ level: 'SOCIAL' })).toBeNull()
   })
 })

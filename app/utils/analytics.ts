@@ -32,6 +32,11 @@ export function referringDomain(referrer: string, host: string): string {
   }
 }
 
+/** The link level as sent: one of the three API levels, lower case, else nothing. */
+export function trackedLevel(level: unknown): string | null {
+  return level === 'SOCIAL' || level === 'DETAILED' || level === 'PRIVATE' ? level.toLowerCase() : null
+}
+
 /** One PostHog capture request body. Empty properties are left out. */
 export function captureBody(
   key: string,

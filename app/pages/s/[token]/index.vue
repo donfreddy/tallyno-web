@@ -10,6 +10,11 @@ const format = useFormat()
 
 const { data: expense, pending, error } = await useAsyncData(`expense-${token}`, () => getExpenseSummary(token))
 
+const linkLevel = useLinkLevel()
+watchEffect(() => {
+  linkLevel.value = expense.value?.level ?? null
+})
+
 const round = computed(() => (expense.value ? isRound(expense.value) : false))
 const progress = computed(() => expense.value?.progress ?? { confirmed: 0, pending: 0, total: 0 })
 const showNames = computed(() => (expense.value ? listsPaymentStatusByName(expense.value.level) : false))
@@ -51,7 +56,7 @@ useSeoMeta({
 
     <ParticipantList v-if="showNames" :participants="expense.participants" :currency="expense.currency" />
 
-    <NuxtLink :to="`/s/${token}/me`" class="surface tappable flex items-center justify-between gap-3 px-5 py-4 font-semibold">
+    <NuxtLink :to="`/s/${token}/me`" data-track="my_share_click" data-pos="recap" class="surface tappable flex items-center justify-between gap-3 px-5 py-4 font-semibold">
       {{ payLink }}
       <AppIcon name="chevron" :size="20" class="shrink-0 text-petrol-600" />
     </NuxtLink>

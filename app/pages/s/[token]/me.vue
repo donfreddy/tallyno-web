@@ -20,6 +20,11 @@ const { data: expense, status, error } = await useAsyncData(
   { watch: [viewerName] },
 )
 
+const linkLevel = useLinkLevel()
+watchEffect(() => {
+  linkLevel.value = expense.value?.level ?? null
+})
+
 const round = computed(() => (expense.value ? isRound(expense.value) : false))
 const me = computed(() => (expense.value ? findMe(expense.value) : null))
 const state = computed(() =>

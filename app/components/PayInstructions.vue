@@ -15,12 +15,13 @@ const format = useFormat()
     <h2 class="text-lg font-bold">{{ t.pay.title(payeeName) }}</h2>
     <p class="text-sm text-ink-2">{{ t.pay.how }}</p>
     <div class="mt-2 divide-y divide-line">
-      <CopyField :label="t.pay.momoNumber" :display="formatPhone(props.payeePhone)" :value="dialablePhone(props.payeePhone)" />
+      <CopyField :label="t.pay.momoNumber" :display="formatPhone(props.payeePhone)" :value="dialablePhone(props.payeePhone)" track="number" />
       <CopyField
         v-if="typeof amount === 'number'"
         :label="t.pay.amount"
         :display="format.amount(amount, currency)"
         :value="String(amount)"
+        track="amount"
       />
     </div>
     <p class="mt-3 flex items-start gap-2 rounded-xl bg-petrol-50 px-3 py-2.5 text-sm text-petrol-900">
