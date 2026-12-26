@@ -1,4 +1,4 @@
-import { captureBody, provenance, referringDomain, trackedPath } from '~/utils/analytics'
+import { captureBody, provenance, referringDomain, trackedLevel, trackedPath } from '~/utils/analytics'
 
 /**
  * Visits and button taps, counted in PostHog without a cookie and without
@@ -9,6 +9,7 @@ import { captureBody, provenance, referringDomain, trackedPath } from '~/utils/a
  *
  * A tap counts when the element (or a parent) has data-track="<event>",
  * with data-pos and data-target. The marketing site uses the same events.
+ * Every event carries the level of the link on screen (useLinkLevel).
  */
 export default defineNuxtPlugin((nuxtApp) => {
   const { public: { posthogKey, posthogHost } } = useRuntimeConfig()
@@ -19,6 +20,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   const via = provenance(location.search)
   const referrer = referringDomain(document.referrer, location.hostname)
   const url = `${String(posthogHost).replace(/\/+$/, '')}/i/v0/e/`
+  const level = useLinkLevel()
 
   function send(event: string, extra: Record<string, string | null> = {}) {
     const path = trackedPath(location.pathname)
@@ -32,6 +34,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       $lib: 'tallyno-recap',
       lang: document.documentElement.lang,
       utm_source: via,
+      link_level: trackedLevel(level.value),
       ...extra,
     })
     try {

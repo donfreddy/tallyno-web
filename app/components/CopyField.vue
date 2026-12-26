@@ -1,6 +1,10 @@
 <script setup lang="ts">
-/** A value with a copy button, for numbers people retype in their Mobile Money app. */
-const props = defineProps<{ label: string; display: string; value: string }>()
+/**
+ * A value with a copy button, for numbers people retype in their Mobile
+ * Money app. [track] names the value in the copy_click event (never the
+ * value itself).
+ */
+const props = defineProps<{ label: string; display: string; value: string; track?: string }>()
 
 const copied = ref(false)
 const t = useT()
@@ -27,6 +31,9 @@ async function copy() {
       type="button"
       class="btn btn-sm btn-quiet shrink-0"
       :class="copied && 'text-settled'"
+      :data-track="track ? 'copy_click' : undefined"
+      data-pos="pay"
+      :data-target="track"
       @click="copy"
     >
       <AppIcon :name="copied ? 'check' : 'copy'" :size="18" />
