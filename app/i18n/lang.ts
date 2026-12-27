@@ -47,3 +47,24 @@ export const MARKETING_PATHS: Record<Lang, { home: string, download: string, ter
 
 /** Intl locales: day before month in both, as the app writes dates. */
 export const INTL_LOCALE: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB' }
+
+/** The language a page switches to: the one it is not in. */
+export const otherLang = (lang: Lang): Lang => (lang === 'fr' ? 'en' : 'fr')
+
+/**
+ * The same page in [lang]: its path and query, with `?lang=` set. The name
+ * picked on "my share" (`viewerName`) stays, so the answer does not turn
+ * back into the name list. `via` goes: it told where the first visit came
+ * from, and a reload would count that arrival twice.
+ */
+export function langSwitchHref(path: string, query: Record<string, unknown>, lang: Lang): string {
+  const params = new URLSearchParams()
+  for (const [key, value] of Object.entries(query)) {
+    if (key === 'lang' || key === 'via') continue
+    for (const item of [value].flat()) {
+      if (typeof item === 'string') params.append(key, item)
+    }
+  }
+  params.set('lang', lang)
+  return `${path}?${params}`
+}

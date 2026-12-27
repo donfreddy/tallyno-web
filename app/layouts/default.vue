@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { langSwitchHref, otherLang } from '~/i18n/lang'
+
 const t = useT()
 const marketing = useMarketingUrl()
 const homeUrl = computed(() => marketing('home'))
@@ -6,6 +8,14 @@ const installUrl = computed(() => withProvenance(marketing('download'), 'web'))
 const termsUrl = computed(() => marketing('terms'))
 const privacyUrl = computed(() => marketing('privacy'))
 const year = new Date().getFullYear()
+
+// The other language: a full load with ?lang=, which plugins/lang.ts reads
+// first. No cookie: the choice lasts while the reader moves between the
+// recap and their share, which is all a recap needs.
+const lang = useLang()
+const route = useRoute()
+const switchTo = computed(() => otherLang(lang.value))
+const switchUrl = computed(() => langSwitchHref(route.path, route.query, switchTo.value))
 </script>
 
 <template>
@@ -46,6 +56,7 @@ const year = new Date().getFullYear()
           <a :href="homeUrl" rel="noopener" class="text-petrol-700 hover:text-petrol-900">{{ t.layout.discover }}</a>
           <a :href="termsUrl" rel="noopener" class="hover:text-ink">{{ t.layout.terms }}</a>
           <a :href="privacyUrl" rel="noopener" class="hover:text-ink">{{ t.layout.privacy }}</a>
+          <a :href="switchUrl" :hreflang="switchTo" :lang="switchTo" data-track="lang_switch" data-pos="footer" :data-target="switchTo" class="hover:text-ink">{{ t.layout.otherLang }}</a>
         </nav>
         <p class="mt-4 text-xs">{{ t.layout.copyright(year) }}</p>
       </div>

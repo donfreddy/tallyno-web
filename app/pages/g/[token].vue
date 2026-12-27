@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { PREVIEW_SIZE, previewImagePath } from '~/utils/preview'
+
 const route = useRoute()
 const token = route.params.token as string
 const { getGroupSummary } = useSummary()
@@ -23,13 +25,19 @@ function balanceLabel(balance: number) {
   return t.value.group.upToDate
 }
 
+// The preview speaks the language the link was shared in (see the recap page).
+const link = useLinkLang(() => group.value?.language)
 useSeoMeta({
   title: () => (group.value ? t.value.group.seoTitle(group.value.groupName) : t.value.group.seoFallback),
-  ogTitle: () => (group.value ? t.value.group.ogTitle(group.value.groupName) : t.value.seo.recapTallyno),
+  ogTitle: () => (group.value ? link.t.value.group.ogTitle(group.value.groupName) : link.t.value.seo.recapTallyno),
   ogDescription: () =>
     group.value
-      ? t.value.group.ogDescription(format.amount(group.value.totalExpenses, group.value.currency), group.value.memberCount)
+      ? link.t.value.group.ogDescription(link.amount(group.value.totalExpenses, group.value.currency), group.value.memberCount)
       : '',
+  ogImage: () => (group.value ? new URL(previewImagePath('group', link.lang.value), siteUrl).href : undefined),
+  ogImageWidth: () => (group.value ? PREVIEW_SIZE.width : undefined),
+  ogImageHeight: () => (group.value ? PREVIEW_SIZE.height : undefined),
+  ogImageAlt: () => (group.value ? link.t.value.seo.previewAlt.group : undefined),
 })
 </script>
 
@@ -38,6 +46,7 @@ useSeoMeta({
   <SummaryState v-else-if="error || !group" :status="error?.statusCode" />
 
   <div v-else class="space-y-6">
+    <OpenInApp pos="group" />
     <header>
       <p class="text-sm font-semibold text-petrol-700">{{ t.group.eyebrow }}</p>
       <h1 class="mt-1 text-4xl font-bold tracking-tight">{{ group.groupName }}</h1>
