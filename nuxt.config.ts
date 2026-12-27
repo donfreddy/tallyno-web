@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -17,8 +19,10 @@ export default defineNuxtConfig({
       ],
     },
   },
-  modules: ['@nuxt/ui'],
+  // Tailwind straight through Vite: no component library, the pages only
+  // display and copy.
   css: ['~/assets/css/main.css'],
+  vite: { plugins: [tailwindcss()] },
   routeRules: {
     // App Links (Android) and Universal Links (iOS): with the app installed,
     // a /s/ or /g/ link opens it instead of this site. iOS reads the file
@@ -44,9 +48,6 @@ export default defineNuxtConfig({
         'X-Frame-Options': 'DENY',
       },
     },
-  },
-  colorMode: {
-    preference: 'light',
   },
   runtimeConfig: {
     // Base URL of the NestJS API (used by the server/ proxy routes).

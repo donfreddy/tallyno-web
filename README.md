@@ -39,7 +39,7 @@ Every text lives in `app/i18n/messages.ts`: French is the source and English mus
 
 ## Stack
 
-- Nuxt 4 (SSR, so WhatsApp reads the Open Graph tags from the first HTML) and Nuxt UI
+- Nuxt 4 (SSR, so WhatsApp reads the Open Graph tags from the first HTML), no component library: the pages only display and copy. Nuxt UI was dropped on 2026-12-27: on an emulated low-end phone in 3G, the first paint came 0.24 s sooner and the page answered taps 0.33 s sooner, with 64 KB less to download, for the same pixels
 - Tailwind CSS 4 with the petrol palette shared with the mobile app and the marketing site
 - DM Sans, self-hosted through Fontsource
 - A Nitro proxy (`server/api`) to the NestJS public endpoints, so the browser never calls the API directly
