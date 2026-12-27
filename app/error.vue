@@ -14,20 +14,18 @@ useSeoMeta({
 </script>
 
 <template>
-  <UApp>
-    <NuxtLayout>
-      <StateMessage
-        v-if="notFound"
-        :code="404"
-        :title="t.errorPage.notFoundTitle"
-        :text="t.errorPage.notFoundText"
-      />
-      <StateMessage
-        v-else
-        :code="error.statusCode"
-        :title="t.errorPage.crashTitle"
-        :text="t.errorPage.crashText"
-      />
-    </NuxtLayout>
-  </UApp>
+  <NuxtLayout>
+    <StateMessage
+      v-if="notFound"
+      :code="404"
+      :title="t.errorPage.notFoundTitle"
+      :text="t.errorPage.notFoundText"
+    />
+    <StateMessage
+      v-else
+      :code="error.statusCode"
+      :title="t.errorPage.crashTitle"
+      :text="t.errorPage.crashText"
+    />
+  </NuxtLayout>
 </template>
