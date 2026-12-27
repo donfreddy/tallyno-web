@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { findMe, isRound, myPartState } from '~/utils/summary-view'
+import { PREVIEW_SIZE, previewImagePath } from '~/utils/preview'
 
 const route = useRoute()
 const token = route.params.token as string
@@ -52,13 +53,21 @@ async function pick(name: string) {
   answer.value?.focus()
 }
 
+// The preview speaks the language the link was shared in (see the recap page).
+const { public: { siteUrl } } = useRuntimeConfig()
+const link = useLinkLang(() => expense.value?.language)
+const preview = computed(() => (round.value ? 'round' : 'expense'))
 useSeoMeta({
   title: () => (round.value ? t.value.me.seoContribution : t.value.me.seoShare),
   ogTitle: () =>
     expense.value
-      ? t.value.me.ogYourShare(round.value ? t.value.me.ogRound(expense.value.round!.roundNumber) : expense.value.description)
-      : t.value.seo.recapTallyno,
-  ogDescription: () => (expense.value ? t.value.me.ogGroup(expense.value.groupName) : ''),
+      ? link.t.value.me.ogYourShare(round.value ? link.t.value.me.ogRound(expense.value.round!.roundNumber) : expense.value.description)
+      : link.t.value.seo.recapTallyno,
+  ogDescription: () => (expense.value ? link.t.value.me.ogGroup(expense.value.groupName) : ''),
+  ogImage: () => (expense.value ? new URL(previewImagePath(preview.value, link.lang.value), siteUrl).href : undefined),
+  ogImageWidth: () => (expense.value ? PREVIEW_SIZE.width : undefined),
+  ogImageHeight: () => (expense.value ? PREVIEW_SIZE.height : undefined),
+  ogImageAlt: () => (expense.value ? link.t.value.seo.previewAlt[preview.value] : undefined),
 })
 </script>
 
@@ -67,6 +76,7 @@ useSeoMeta({
   <SummaryState v-else-if="error || !expense" :status="error?.statusCode" />
 
   <div v-else class="space-y-6">
+    <OpenInApp pos="my_share" />
     <SummaryHeader :expense="expense" />
 
     <!-- Who are you? -->

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { isRound, listsPaymentStatusByName } from '~/utils/summary-view'
+import { PREVIEW_SIZE, previewImagePath } from '~/utils/preview'
 
 const route = useRoute()
 const token = route.params.token as string
@@ -21,7 +22,10 @@ const showNames = computed(() => (expense.value ? listsPaymentStatusByName(expen
 const payLink = computed(() => (expense.value ? t.value.expense.payLink(expense.value.level, round.value) : ''))
 const shareUrl = computed(() => expense.value?.shareUrl ?? new URL(`/s/${token}`, siteUrl).href)
 
-// Open Graph is rendered on the server so WhatsApp reads it from the first HTML.
+// Open Graph is rendered on the server so WhatsApp reads it from the first HTML,
+// in the language the link was shared in: the group reads the preview.
+const link = useLinkLang(() => expense.value?.language)
+const preview = computed(() => (round.value ? 'round' : 'expense'))
 useSeoMeta({
   title: () => {
     if (!expense.value) return t.value.seo.recap
@@ -30,13 +34,17 @@ useSeoMeta({
       : expense.value.description
   },
   ogTitle: () => {
-    if (!expense.value) return t.value.seo.recapTallyno
+    if (!expense.value) return link.t.value.seo.recapTallyno
     return round.value
-      ? t.value.expense.ogRound(expense.value.round!.roundNumber, expense.value.payerName)
-      : t.value.expense.ogExpense(expense.value.description, format.amount(expense.value.totalAmount, expense.value.currency))
+      ? link.t.value.expense.ogRound(expense.value.round!.roundNumber, expense.value.payerName)
+      : link.t.value.expense.ogExpense(expense.value.description, link.amount(expense.value.totalAmount, expense.value.currency))
   },
   description: () => (expense.value ? t.value.expense.confirmedOf(progress.value.confirmed, progress.value.total, round.value) : ''),
-  ogDescription: () => (expense.value ? t.value.expense.confirmedOf(progress.value.confirmed, progress.value.total, round.value) : ''),
+  ogDescription: () => (expense.value ? link.t.value.expense.confirmedOf(progress.value.confirmed, progress.value.total, round.value) : ''),
+  ogImage: () => (expense.value ? new URL(previewImagePath(preview.value, link.lang.value), siteUrl).href : undefined),
+  ogImageWidth: () => (expense.value ? PREVIEW_SIZE.width : undefined),
+  ogImageHeight: () => (expense.value ? PREVIEW_SIZE.height : undefined),
+  ogImageAlt: () => (expense.value ? link.t.value.seo.previewAlt[preview.value] : undefined),
 })
 </script>
 
@@ -45,6 +53,7 @@ useSeoMeta({
   <SummaryState v-else-if="error || !expense" :status="error?.statusCode" />
 
   <div v-else class="space-y-6">
+    <OpenInApp pos="recap" />
     <SummaryHeader :expense="expense" />
 
     <ProgressCard
@@ -56,7 +65,7 @@ useSeoMeta({
 
     <ParticipantList v-if="showNames" :participants="expense.participants" :currency="expense.currency" />
 
-    <NuxtLink :to="`/s/${token}/me`" data-track="my_share_click" data-pos="recap" class="surface tappable flex items-center justify-between gap-3 px-5 py-4 font-semibold">
+    <NuxtLink :to="{ path: `/s/${token}/me`, query: route.query.lang ? { lang: route.query.lang } : {} }" data-track="my_share_click" data-pos="recap" class="surface tappable flex items-center justify-between gap-3 px-5 py-4 font-semibold">
       {{ payLink }}
       <AppIcon name="chevron" :size="20" class="shrink-0 text-petrol-600" />
     </NuxtLink>

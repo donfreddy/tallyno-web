@@ -18,6 +18,12 @@ const fr = {
     description: 'Le récap d\'une dépense ou d\'une tontine partagé avec Tallyno.',
     recap: 'Récap',
     recapTallyno: 'Récap Tallyno',
+    /** What the WhatsApp preview image shows (public/og/). */
+    previewAlt: {
+      expense: 'Récap Tallyno : qui a payé, qui doit encore.',
+      round: 'Récap Tallyno : qui a versé pour ce tour.',
+      group: 'Récap Tallyno : le bilan du groupe, qui doit combien à qui.',
+    },
     notFound: 'Page introuvable',
     error: 'Erreur',
   },
@@ -31,6 +37,8 @@ const fr = {
     discover: 'Découvrir Tallyno',
     terms: 'Conditions',
     privacy: 'Confidentialité',
+    /** The other language, written in itself. */
+    otherLang: 'English',
     copyright: (year: number) => `© ${year} Tallyno, un produit Lehmora Labs.`,
   },
   common: {
@@ -42,6 +50,8 @@ const fr = {
     sendToGroup: 'Envoyer dans le groupe',
     installFree: 'Installer Tallyno, c\'est gratuit',
     openInApp: 'Ouvrir dans l\'app Tallyno',
+    haveApp: 'Tu as déjà Tallyno\u00a0?',
+    openInAppShort: 'Ouvrir dans l\'app',
     errorCode: (code: number) => `Erreur ${code}`,
     loading: 'Chargement du récap',
     confirmed: 'Confirmé',
@@ -168,6 +178,11 @@ const en: Messages = {
     description: 'The summary of an expense or a njangi, shared with Tallyno.',
     recap: 'Summary',
     recapTallyno: 'Tallyno summary',
+    previewAlt: {
+      expense: 'Tallyno summary: who paid, who still owes.',
+      round: 'Tallyno summary: who has paid in this round.',
+      group: 'Tallyno summary: the group balance, who owes how much to whom.',
+    },
     notFound: 'Page not found',
     error: 'Error',
   },
@@ -181,6 +196,7 @@ const en: Messages = {
     discover: 'Discover Tallyno',
     terms: 'Terms',
     privacy: 'Privacy',
+    otherLang: 'Français',
     copyright: year => `© ${year} Tallyno, a Lehmora Labs product.`,
   },
   common: {
@@ -192,6 +208,8 @@ const en: Messages = {
     sendToGroup: 'Send to the group',
     installFree: 'Get Tallyno, it\'s free',
     openInApp: 'Open in the Tallyno app',
+    haveApp: 'Already have Tallyno?',
+    openInAppShort: 'Open in the app',
     errorCode: code => `Error ${code}`,
     loading: 'Loading the summary',
     confirmed: 'Confirmed',

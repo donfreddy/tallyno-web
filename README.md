@@ -29,7 +29,11 @@ the access control.
 
 ## Languages
 
-The pages speak French and English, in the reader's language: `?lang=` first, then the `lang` cookie of the marketing site, then the browser's `Accept-Language`, else French (`app/i18n/lang.ts`, picked on the server by `app/plugins/lang.ts`). The text to share again comes from the API in the language the link was sent in.
+The pages speak French and English, in the reader's language: `?lang=` first, then a `lang` cookie, then the browser's `Accept-Language`, else French (`app/i18n/lang.ts`, picked on the server by `app/plugins/lang.ts`). The marketing site sets its `lang` cookie on tallyno.com only, so this site does not receive it today. The footer links to the other language with `?lang=` on the same page, keeping the name picked on "my share" (`langSwitchHref`).
+
+The text to share again comes from the API in the language the link was sent in. So does the WhatsApp preview: Open Graph title, description and image (`public/og/`, one per kind of recap and language, `app/utils/preview.ts`) follow the link's `language`, not the reader's, since the group reads the preview. Links that fail keep `og-default.png`.
+
+On Android, a valid page offers to open the same recap in the app (`OpenInApp.vue`, an intent link to the same path, with the download page as fallback).
 
 Every text lives in `app/i18n/messages.ts`: French is the source and English must have the same shape, or it does not compile. Read texts with `useT()`, amounts and dates with `useFormat()`, marketing links with `useMarketingUrl()` (its English pages are under `/en/`). English follows the app's tone guide (`TALLYNO_TONE_EN.md` in tallyno-mobile).
 

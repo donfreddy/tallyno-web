@@ -27,3 +27,18 @@ export function useMarketingUrl() {
   const { public: { marketingUrl } } = useRuntimeConfig()
   return (page: keyof (typeof MARKETING_PATHS)['fr']) => new URL(MARKETING_PATHS[lang.value][page], marketingUrl).href
 }
+
+/**
+ * The language a link was shared in, its texts and its amounts: what the
+ * group reads in the WhatsApp preview, whoever opens the page. The page's
+ * language when the API does not say.
+ */
+export function useLinkLang(language: () => Lang | null | undefined) {
+  const pageLang = useLang()
+  const lang = computed<Lang>(() => language() ?? pageLang.value)
+  return {
+    lang,
+    t: computed(() => MESSAGES[lang.value]),
+    amount: (amount: number, currency?: string) => formatAmount(amount, currency, lang.value),
+  }
+}
