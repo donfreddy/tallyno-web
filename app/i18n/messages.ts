@@ -171,21 +171,23 @@ const fr = {
   /**
    * The page a paper attestation is checked on (/a/:code). Its reader is
    * often outside the tontine (a landlord, another tontine, a lender): the
-   * sentences state, and speak to nobody in particular.
+   * sentences state, and speak to nobody in particular. Any member prints
+   * their own attestation, so the page never says the bureau attests: it
+   * says what Tallyno recorded, and sends the reader to the signatures.
    */
   attestation: {
-    seoTitle: 'Attestation vérifiée',
+    seoTitle: 'Attestation enregistrée dans Tallyno',
     seoFallback: 'Vérifier une attestation',
     seoDescription: 'Vérifier une attestation de régularité émise avec Tallyno.',
-    verified: 'Attestation authentique',
+    verified: 'Document enregistré dans Tallyno',
     verifiedText:
-      'Ce document a bien été émis avec Tallyno. Le numéro, les noms et les chiffres ci-dessous doivent être les mêmes que sur le papier.',
+      'Ce document a été produit avec Tallyno, à partir des comptes de la tontine. Le numéro, les noms et les chiffres ci-dessous doivent être les mêmes que sur le papier.',
     title: 'Attestation de régularité',
     number: (code: string) => `N° ${code}`,
     intro: (group: string, member: string, since: string) =>
-      `Le bureau de la tontine « ${group} » atteste que ${member} en est membre depuis le ${since}.`,
+      `D'après les comptes de la tontine « ${group} » tenus dans Tallyno, ${member} en est membre depuis le ${since}.`,
     introNoDate: (group: string, member: string) =>
-      `Le bureau de la tontine « ${group} » atteste que ${member} en est membre.`,
+      `D'après les comptes de la tontine « ${group} » tenus dans Tallyno, ${member} en est membre.`,
     cyclesTitle: 'Ses cotisations, cycle par cycle',
     cycle: (n: number) => `Cycle ${n}`,
     period: (start: string, end: string) => `Du ${start} au ${end}`,
@@ -194,15 +196,21 @@ const fr = {
     onTime: 'À l\'heure',
     late: 'En retard',
     missed: 'Manquées',
-    owed: 'Reste dû le jour de l\'attestation',
-    nothingOwed: 'Rien',
-    bureau: 'Pour le bureau',
+    pending: 'À confirmer',
+    owed: 'Cotisations dues le jour de l\'attestation',
+    nothingOwed: 'Aucune',
+    unconfirmed: 'dont déclarées, à confirmer par le bureau',
+    finesOwed: 'Amendes non réglées',
+    noFine: 'Aucune',
+    bureau: 'Signataires prévus',
+    signedNote:
+      'L\'accord du bureau, c\'est sa signature sur le papier. Cette page ne la remplace pas : elle montre ce que Tallyno a enregistré.',
     issuedOn: (day: string) => `Émise le ${day}`,
     validUntil: (day: string) => `Vérifiable jusqu\'au ${day}`,
     snapshotNote:
       'Ces chiffres sont ceux du jour où l\'attestation a été faite. Ce qui a été payé ou dû depuis n\'y figure pas : une attestation récente le dira.',
     factsNote:
-      'Une cotisation est à l\'heure quand elle est déclarée au plus tard le jour du tour. Ce document reprend les cotisations enregistrées ; il ne juge personne.',
+      'Une cotisation compte une fois confirmée par le bureau ; elle est à l\'heure quand elle a été déclarée au plus tard le jour du tour. Une cotisation ou une amende déclarée payée reste due tant qu\'elle n\'est pas confirmée. Ce document reprend ce qui est enregistré ; il ne juge personne.',
     installCta: 'Tallyno tient les comptes de la tontine : qui a cotisé, qui doit, et le papier qui le prouve.',
     notFoundTitle: 'Attestation introuvable',
     notFoundText:
@@ -362,17 +370,18 @@ const en: Messages = {
     installCta: 'With the app, you add expenses and follow all your groups.',
   },
   attestation: {
-    seoTitle: 'Certificate checked',
+    seoTitle: 'Certificate recorded in Tallyno',
     seoFallback: 'Check a certificate',
     seoDescription: 'Check a certificate of good standing issued with Tallyno.',
-    verified: 'Genuine certificate',
+    verified: 'Document recorded in Tallyno',
     verifiedText:
-      'This document was issued with Tallyno. The number, the names and the figures below must be the same as on the paper.',
+      'This document was produced with Tallyno, from the njangi\'s accounts. The number, the names and the figures below must be the same as on the paper.',
     title: 'Certificate of good standing',
     number: code => `No. ${code}`,
     intro: (group, member, since) =>
-      `The committee of the njangi "${group}" certifies that ${member} has been a member since ${since}.`,
-    introNoDate: (group, member) => `The committee of the njangi "${group}" certifies that ${member} is a member.`,
+      `According to the accounts of the njangi "${group}" kept in Tallyno, ${member} has been a member since ${since}.`,
+    introNoDate: (group, member) =>
+      `According to the accounts of the njangi "${group}" kept in Tallyno, ${member} is a member.`,
     cyclesTitle: 'Their contributions, cycle by cycle',
     cycle: n => `Cycle ${n}`,
     period: (start, end) => `${start} to ${end}`,
@@ -381,15 +390,21 @@ const en: Messages = {
     onTime: 'On time',
     late: 'Late',
     missed: 'Missed',
-    owed: 'Still owed the day it was issued',
-    nothingOwed: 'Nothing',
-    bureau: 'For the committee',
+    pending: 'To confirm',
+    owed: 'Contributions owed the day it was issued',
+    nothingOwed: 'None',
+    unconfirmed: 'of which declared, awaiting the committee\'s confirmation',
+    finesOwed: 'Fines not settled',
+    noFine: 'None',
+    bureau: 'Expected signatories',
+    signedNote:
+      'The committee\'s agreement is its signature on the paper. This page doesn\'t replace it: it shows what Tallyno recorded.',
     issuedOn: day => `Issued on ${day}`,
     validUntil: day => `Can be checked until ${day}`,
     snapshotNote:
       'These are the figures of the day the certificate was made. What was paid or owed since isn\'t in it: a recent certificate will say.',
     factsNote:
-      'A contribution is on time when it is declared on the round day at the latest. This document lists the contributions recorded; it judges no one.',
+      'A contribution counts once the committee has confirmed it; it is on time when it was declared on the round day at the latest. A contribution or a fine declared paid is still owed until it is confirmed. This document lists what is recorded; it judges no one.',
     installCta: 'Tallyno keeps the njangi\'s books: who contributed, who owes, and the paper that proves it.',
     notFoundTitle: 'Certificate not found',
     notFoundText:

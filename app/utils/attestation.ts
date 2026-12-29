@@ -62,6 +62,7 @@ export function toAttestation(raw: PublicAttestation): PublicAttestation | null 
       onTime: count(c.onTime),
       late: count(c.late),
       missed: count(c.missed),
+      pending: count(c.pending),
     })
   }
   return {
@@ -71,6 +72,8 @@ export function toAttestation(raw: PublicAttestation): PublicAttestation | null 
     since: date(raw.since),
     cycles,
     owed: count(raw.owed),
+    unconfirmed: count(raw.unconfirmed),
+    finesOwed: count(raw.finesOwed),
     currency: text(raw.currency) || 'XAF',
     bureau: (Array.isArray(raw.bureau) ? raw.bureau : []).filter((n): n is string => typeof n === 'string'),
     issuedAt,

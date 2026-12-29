@@ -9,6 +9,8 @@ export interface AttestationCycle {
   onTime: number
   late: number
   missed: number
+  /** Declared paid, still waiting for the treasurer: not counted above. */
+  pending: number
 }
 
 /**
@@ -22,10 +24,20 @@ export interface PublicAttestation {
   memberName: string
   since: string | null
   cycles: AttestationCycle[]
-  /** What was owed the day it was made. */
+  /**
+   * Contributions owed the day it was made: past their day and not
+   * confirmed paid by the treasurer.
+   */
   owed: number
+  /** The part of `owed` declared paid and not confirmed yet. */
+  unconfirmed: number
+  /** Fines not settled that day. */
+  finesOwed: number
   currency: string
-  /** Who signs for the bureau. */
+  /**
+   * The names the paper has a line to sign for. Any member can print their
+   * own attestation: these people may never have seen it.
+   */
   bureau: string[]
   issuedAt: string
   validUntil: string
