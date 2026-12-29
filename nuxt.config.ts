@@ -1,5 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
+import { missingAnalyticsKey } from './app/utils/analytics'
+
+const analyticsProblem = missingAnalyticsKey({
+  key: process.env.NUXT_PUBLIC_POSTHOG_KEY,
+  vercelEnv: process.env.VERCEL_ENV,
+})
+if (analyticsProblem) throw new Error(analyticsProblem)
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
