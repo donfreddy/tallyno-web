@@ -1,0 +1,73 @@
+{
+  "token": "tok123456789",
+  "level": "PRIVATE",
+  "language": "fr",
+  "scope": "expense",
+  "expenseId": "e-1",
+  "groupId": "g-1",
+  "groupName": "Coloc Bastos",
+  "currency": "XAF",
+  "description": "Resto",
+  "category": "food",
+  "categoryEmoji": "🍔",
+  "totalAmount": 30000,
+  "payerName": "Fatou",
+  "payeePhone": "+237699000011",
+  "payee": {
+    "name": "Fatou",
+    "role": "PAYER",
+    "accounts": [
+      {
+        "number": "+237699000011",
+        "accountName": "Fatou N.",
+        "provider": "MTN_MOMO"
+      }
+    ],
+    "sendWithFees": false
+  },
+  "date": "2026-11-21T10:00:00.000Z",
+  "status": "OPEN",
+  "visibility": "PUBLIC",
+  "amendmentCount": 0,
+  "round": null,
+  "participants": [
+    {
+      "id": "p-fatou",
+      "name": "Fatou",
+      "isMe": false
+    },
+    {
+      "id": "p-awa",
+      "name": "Awa",
+      "isMe": false
+    },
+    {
+      "id": "p-marie",
+      "name": "Marie",
+      "isMe": false
+    },
+    {
+      "id": "p-marie-2",
+      "name": "Marie",
+      "isMe": false
+    },
+    {
+      "id": "p-bob",
+      "name": "Bob",
+      "isMe": false
+    }
+  ],
+  "myPart": null,
+  "progress": {
+    "confirmed": 1,
+    "pending": 3,
+    "total": 4
+  },
+  "pendingAmount": null,
+  "requiresViewerName": true,
+  "personal": false,
+  "shareText": "",
+  "shareUrl": "https://app.tallyno.com/s/tok123456789",
+  "whatsappLink": "https://wa.me/?text=",
+  "charCount": 0
+}

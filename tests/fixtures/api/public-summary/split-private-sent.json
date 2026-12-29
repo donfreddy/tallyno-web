@@ -1,0 +1,82 @@
+{
+  "token": "tok123456789",
+  "level": "PRIVATE",
+  "language": "fr",
+  "scope": "expense",
+  "expenseId": "e-1",
+  "groupId": "g-1",
+  "groupName": "Coloc Bastos",
+  "currency": "XAF",
+  "description": "Resto",
+  "category": "food",
+  "categoryEmoji": "🍔",
+  "totalAmount": 30000,
+  "payerName": "Fatou",
+  "payeePhone": "+237699000011",
+  "payee": {
+    "name": "Fatou",
+    "role": "PAYER",
+    "accounts": [
+      {
+        "number": "+237699000011",
+        "accountName": "Fatou N.",
+        "provider": "MTN_MOMO"
+      }
+    ],
+    "sendWithFees": false
+  },
+  "date": "2026-11-21T10:00:00.000Z",
+  "status": "OPEN",
+  "visibility": "PUBLIC",
+  "amendmentCount": 0,
+  "round": null,
+  "participants": [
+    {
+      "id": "p-fatou",
+      "name": "Fatou",
+      "isMe": false
+    },
+    {
+      "id": "p-awa",
+      "name": "Awa",
+      "isMe": true
+    },
+    {
+      "id": "p-marie",
+      "name": "Marie",
+      "isMe": false
+    },
+    {
+      "id": "p-marie-2",
+      "name": "Marie",
+      "isMe": false
+    },
+    {
+      "id": "p-bob",
+      "name": "Bob",
+      "isMe": false
+    }
+  ],
+  "myPart": {
+    "id": "p-awa",
+    "name": "Awa",
+    "settled": false,
+    "sent": true,
+    "isPayer": false,
+    "amount": 6000,
+    "due": 2000,
+    "isMe": true
+  },
+  "progress": {
+    "confirmed": 1,
+    "pending": 3,
+    "total": 4
+  },
+  "pendingAmount": null,
+  "requiresViewerName": false,
+  "personal": false,
+  "shareText": "🍔 *Resto*\n\nTa part : *6 000 FCFA* • Fatou a payé\nAvec tes avances dans le groupe : *2 000 FCFA* à rendre à Fatou\n\n📲 app.tallyno.com/s/tok123456789/me\n\n_Géré avec Tallyno_ • tallyno.com/wa",
+  "shareUrl": "https://app.tallyno.com/s/tok123456789",
+  "whatsappLink": "https://wa.me/?text=%F0%9F%8D%94%20*Resto*%0A%0ATa%20part%20%3A%20*6%E2%80%AF000%20FCFA*%20%E2%80%A2%20Fatou%20a%20pay%C3%A9%0AAvec%20tes%20avances%20dans%20le%20groupe%20%3A%20*2%E2%80%AF000%20FCFA*%20%C3%A0%20rendre%20%C3%A0%20Fatou%0A%0A%F0%9F%93%B2%20app.tallyno.com%2Fs%2Ftok123456789%2Fme%0A%0A_G%C3%A9r%C3%A9%20avec%20Tallyno_%20%E2%80%A2%20tallyno.com%2Fwa",
+  "charCount": 189
+}

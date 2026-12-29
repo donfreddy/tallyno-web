@@ -10,7 +10,7 @@ Tallyno never holds money. These pages only read what the group recorded in the 
 | Route | What it shows |
 | --- | --- |
 | `/s/:token` | One expense or one tontine round: progress, and names with amounts on DETAILED links |
-| `/s/:token/me` | The viewer's own share and the payee's Mobile Money number (PRIVATE links ask "who are you") |
+| `/s/:token/me` | The viewer's own share, what is left to send, and where to send it (PRIVATE links ask "who are you" unless the link is personal) |
 | `/g/:token` | A group's balances and the minimum transfers to settle it |
 | `/` | Redirects to the marketing site |
 
@@ -18,14 +18,25 @@ Links expire after 7 days (HTTP 410). Visibility follows the token level set in 
 
 - `SOCIAL`: counts only, never who has not paid (same rule as the WhatsApp text);
 - `DETAILED`: every name, status and amount;
-- `PRIVATE`: names for the picker, then only the chosen person's amount.
+- `PRIVATE`: names only, for the picker (no status, no amount), then only the chosen person's share. A link sent to one
+  person answers for them without asking.
 
 tallyno-api filters by level itself (`public-summary.service.ts`). This app's server filters its answer again
 (`server/utils/recap.ts`) before anything reaches the browser, SSR payload included, so an older or faulty API build
 never shows more than the link allows. The page rules live in `app/utils/summary-view.ts`. Both are unit tested.
 
-The name on PRIVATE and DETAILED links is self-declared: anyone holding the link can pick any name. The link itself is
-the access control.
+The name picked on a PRIVATE or DETAILED link is self-declared: anyone holding a group link can pick any name. The link
+itself is the access control. The picker sends the member's id (`viewerId`), so two members with the same name stay
+apart; a name that looks like a phone number is masked by the API (`Membre •••456`).
+
+"My share" asks what is really left to send. A share already declared and waiting for confirmation reads "sent,
+waiting" and is not asked again. On a split expense the amount is the net debt: the share, capped by what the group
+balance leaves to send to the person who advanced it. On a tontine round with a treasurer, the pot goes to the
+treasurer's number, never the beneficiary's, and the beneficiary is asked their contribution like everyone else.
+
+The API answer is pinned by fixtures: tallyno-api's `public-summary.contract.spec.ts` writes them from the real service
+(`UPDATE_CONTRACT=1`), they are copied to `tests/fixtures/api/public-summary/`, and `tests/contract.test.ts` checks the
+copy matches tallyno-api's when that checkout sits next to this one, then runs every page rule on them.
 
 ## Languages
 

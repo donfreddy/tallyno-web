@@ -56,6 +56,7 @@ const fr = {
     loading: 'Chargement du récap',
     confirmed: 'Confirmé',
     pending: 'En attente',
+    toConfirm: 'À confirmer',
   },
   errorPage: {
     notFoundTitle: 'Cette page n\'existe pas',
@@ -94,9 +95,17 @@ const fr = {
   pay: {
     title: (name: string) => `Payer ${name}`,
     how: 'Par MTN MoMo ou Orange Money, depuis ton téléphone.',
+    /** With a treasurer: the shares go to them, never to the beneficiary. */
+    titleTreasurer: (name: string) => `Remettre au trésorier, ${name}`,
     momoNumber: 'Numéro Mobile Money',
+    /** The next accounts of the same person. */
+    otherNumber: 'Ou ce numéro',
+    accountName: (name: string) => `Au nom de ${name}`,
     amount: 'Montant',
+    /** The réunion's rule, the words of the round's WhatsApp text. */
+    withFees: 'Envoie avec les frais de retrait.',
     straightTo: (name: string) => `L'argent va directement à ${name}. Tallyno ne le reçoit jamais.`,
+    viaTreasurer: 'Le trésorier remet le pot au bénéficiaire. Tallyno ne reçoit jamais l\'argent.',
   },
   expense: {
     seoRound: (n: number, group: string) => `Tour ${n}, ${group}`,
@@ -125,6 +134,12 @@ const fr = {
     isPayer: 'Rien à payer : c\'est toi qui as avancé cette dépense.',
     settled: 'C\'est réglé : ton paiement est confirmé.',
     owes: (payer: string) => `Tu dois encore payer ${payer}.`,
+    owesTreasurer: (treasurer: string) => `À remettre au trésorier, ${treasurer}.`,
+    /** Sent and waiting for the payee: no payment details, nothing to do. */
+    sent: (payee: string) => `C'est envoyé : ${payee} doit encore le confirmer. Rien d'autre à faire.`,
+    /** A split share the group's balance lowers: the big amount is what is left. */
+    netNote: (share: string) => `Ta part de la dépense est de ${share}. Ce que tu as avancé dans le groupe est déjà déduit.`,
+    loading: 'Chargement de ta part',
     notMe: 'Ce n\'est pas moi',
     socialNote: (payer: string) =>
       `Ce lien montre l'avancement du groupe, pas ta part. Demande ton montant à ${payer}, ou installe Tallyno pour le voir.`,
@@ -132,15 +147,15 @@ const fr = {
     installCtaOwes: 'La prochaine fois, déclare ton paiement toi-même, sans attendre personne.',
   },
   /**
-   * Telling the payee, right under the payment details. An expense's
-   * payee is the person who advanced it, on their own number. A round's
-   * number may be the treasurer's: no name, and WhatsApp asks for the chat.
+   * Telling the payee, right under the payment details, on their own
+   * number: the person who advanced an expense, a round's beneficiary, or
+   * with a treasurer the treasurer. A round's message names no one, the
+   * same words whoever receives it.
    */
   tell: {
     question: (payee: string) => `C'est payé ? Dis-le à ${payee} : c'est ${payee} qui confirme.`,
     questionRound: 'C\'est envoyé ? Dis-le sur WhatsApp : ton versement sera confirmé dans Tallyno.',
     button: (payee: string) => `Prévenir ${payee} sur WhatsApp`,
-    buttonRound: 'Le dire sur WhatsApp',
     copy: 'Copier le message',
     copied: 'Message copié',
     expense: (payee: string, description: string, amount: string | null) =>
@@ -266,6 +281,7 @@ const en: Messages = {
     loading: 'Loading the summary',
     confirmed: 'Confirmed',
     pending: 'Pending',
+    toConfirm: 'To be confirmed',
   },
   errorPage: {
     notFoundTitle: 'This page doesn\'t exist',
@@ -304,9 +320,14 @@ const en: Messages = {
   pay: {
     title: name => `Pay ${name}`,
     how: 'With MTN MoMo or Orange Money, from your phone.',
+    titleTreasurer: name => `Hand it to the treasurer, ${name}`,
     momoNumber: 'Mobile Money number',
+    otherNumber: 'Or this number',
+    accountName: name => `In the name of ${name}`,
     amount: 'Amount',
+    withFees: 'Send with the withdrawal fee.',
     straightTo: name => `The money goes straight to ${name}. Tallyno never receives it.`,
+    viaTreasurer: 'The treasurer hands the pot to the beneficiary. Tallyno never receives the money.',
   },
   expense: {
     seoRound: (n, group) => `Round ${n}, ${group}`,
@@ -333,6 +354,10 @@ const en: Messages = {
     isPayer: 'Nothing to pay: you paid for this expense.',
     settled: 'All settled: your payment is confirmed.',
     owes: payer => `You still have to pay ${payer}.`,
+    owesTreasurer: treasurer => `To hand to the treasurer, ${treasurer}.`,
+    sent: payee => `Sent: ${payee} still has to confirm it. Nothing else to do.`,
+    netNote: share => `Your share of the expense is ${share}. What you've advanced in the group is already taken off.`,
+    loading: 'Loading your share',
     notMe: 'That\'s not me',
     socialNote: payer =>
       `This link shows how the group is doing, not your share. Ask ${payer} for your amount, or get Tallyno to see it.`,
@@ -342,7 +367,6 @@ const en: Messages = {
     question: payee => `Paid? Tell ${payee}: ${payee} confirms it.`,
     questionRound: 'Sent? Say so on WhatsApp: your contribution gets confirmed in Tallyno.',
     button: payee => `Tell ${payee} on WhatsApp`,
-    buttonRound: 'Say so on WhatsApp',
     copy: 'Copy the message',
     copied: 'Message copied',
     expense: (payee, description, amount) =>

@@ -12,7 +12,7 @@ const format = useFormat()
       <MemberAvatar :name="p.name" />
       <span class="flex-1 min-w-0">
         <span class="block font-semibold truncate">{{ p.name }}</span>
-        <StatusLabel :settled="p.settled === true" />
+        <StatusLabel :settled="p.settled === true" :sent="p.sent === true" />
       </span>
       <span v-if="typeof p.amount === 'number'" class="amount font-semibold">
         {{ format.amount(p.amount, currency) }}

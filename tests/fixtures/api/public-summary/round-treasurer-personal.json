@@ -1,0 +1,64 @@
+{
+  "token": "tok123456789",
+  "level": "PRIVATE",
+  "language": "fr",
+  "scope": "expense",
+  "expenseId": "e-1",
+  "groupId": "g-1",
+  "groupName": "Tontine des amies",
+  "currency": "XAF",
+  "description": "Tour 3",
+  "category": "tontine",
+  "categoryEmoji": "📦",
+  "totalAmount": 100000,
+  "payerName": "Esther Ngo",
+  "payeePhone": "+237699000031",
+  "payee": {
+    "name": "Paul",
+    "role": "TREASURER",
+    "accounts": [
+      {
+        "number": "+237699000031",
+        "accountName": "Paul T.",
+        "provider": "MTN_MOMO"
+      },
+      {
+        "number": "+237655000032",
+        "accountName": "Paul T.",
+        "provider": "ORANGE_MONEY"
+      }
+    ],
+    "sendWithFees": true
+  },
+  "date": "2026-11-21T10:00:00.000Z",
+  "status": "OPEN",
+  "visibility": "PUBLIC",
+  "amendmentCount": 0,
+  "round": {
+    "roundNumber": 3,
+    "paymentPhone": "+237699000031",
+    "dueDate": "2026-11-28T00:00:00.000Z"
+  },
+  "participants": [],
+  "myPart": {
+    "id": "p-esther",
+    "name": "Esther Ngo",
+    "settled": false,
+    "sent": false,
+    "isPayer": false,
+    "amount": 25000,
+    "isMe": true
+  },
+  "progress": {
+    "confirmed": 1,
+    "pending": 3,
+    "total": 4
+  },
+  "pendingAmount": null,
+  "requiresViewerName": false,
+  "personal": true,
+  "shareText": "🤝 *Tontine* • Tour 3\n\nTa part : *25 000 FCFA* → Paul (📱 +237699000031)\n\n📲 app.tallyno.com/s/tok123456789/me\n\n_Géré avec Tallyno_ • tallyno.com/wa",
+  "shareUrl": "https://app.tallyno.com/s/tok123456789",
+  "whatsappLink": "https://wa.me/?text=%F0%9F%A4%9D%20*Tontine*%20%E2%80%A2%20Tour%203%0A%0ATa%20part%20%3A%20*25%E2%80%AF000%20FCFA*%20%E2%86%92%20Paul%20(%F0%9F%93%B1%20%2B237699000031)%0A%0A%F0%9F%93%B2%20app.tallyno.com%2Fs%2Ftok123456789%2Fme%0A%0A_G%C3%A9r%C3%A9%20avec%20Tallyno_%20%E2%80%A2%20tallyno.com%2Fwa",
+  "charCount": 148
+}

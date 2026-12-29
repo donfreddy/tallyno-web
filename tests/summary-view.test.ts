@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  amountDue,
   dialablePhone,
   findMe,
   firstName,
@@ -7,6 +8,7 @@ import {
   isRound,
   listsPaymentStatusByName,
   myPartState,
+  payeeOf,
   whatsappMessageUrl,
   whatsappNumber,
 } from '../app/utils/summary-view'
@@ -49,6 +51,19 @@ describe('findMe', () => {
   it('returns null when nobody matches', () => {
     expect(findMe({ myPart: null, participants: [{ id: 'A', name: 'A' }] })).toBeNull()
   })
+
+  it('an API build that marks no row: the row picked, by id first, then by name', () => {
+    const rows: RecapParticipant[] = [
+      { id: 'm1', name: 'Marie', settled: false, amount: 6000 },
+      { id: 'm2', name: 'Marie', settled: true, amount: 6000 },
+    ]
+    expect(findMe({ myPart: null, participants: rows }, { id: 'm2' })?.id).toBe('m2')
+    expect(findMe({ myPart: null, participants: rows }, { name: 'Marie' })?.id).toBe('m1')
+  })
+
+  it('never takes a PRIVATE picker row for the answer', () => {
+    expect(findMe({ myPart: null, participants: [{ id: 'm1', name: 'Marie' }] }, { id: 'm1' })).toBeNull()
+  })
 })
 
 describe('myPartState', () => {
@@ -71,6 +86,18 @@ describe('myPartState', () => {
   it('shows what is owed, or that it is settled', () => {
     expect(myPartState({ ...base, me: me('Joël', false, 6400) })).toBe('owes')
     expect(myPartState({ ...base, level: 'DETAILED', me: me('Joël', true, 6400) })).toBe('settled')
+  })
+
+  it('a share sent and waiting for confirmation is never asked again', () => {
+    expect(myPartState({ ...base, me: { ...me('Joël', false, 6400), sent: true } })).toBe('sent')
+    // Confirmed wins over sent.
+    expect(myPartState({ ...base, me: { ...me('Joël', true, 6400), sent: true } })).toBe('settled')
+  })
+
+  it('who advanced it is the API\'s word: with a treasurer, the beneficiary owes', () => {
+    // Esther is the payer of the round's expense, but hands her share to the treasurer.
+    expect(myPartState({ ...base, payerName: 'Esther', viewerName: 'Esther', me: { ...me('Esther', false, 25000), isPayer: false } })).toBe('owes')
+    expect(myPartState({ ...base, me: { ...me('Joël', false, 6400), isPayer: true } })).toBe('is-payer')
   })
 
   it('recognises the person who advanced the money', () => {
@@ -162,5 +189,31 @@ describe('firstName', () => {
     expect(firstName('  Awa  ')).toBe('Awa')
     expect(firstName('N\'Dri Kouamé')).toBe('N\'Dri')
     expect(firstName('Jean-Pierre Mbarga')).toBe('Jean-Pierre')
+  })
+})
+
+describe('amountDue', () => {
+  it('a split share asks what the group balance leaves, a round its contribution', () => {
+    expect(amountDue({ amount: 6000, due: 2000 })).toBe(2000)
+    expect(amountDue({ amount: 25000 })).toBe(25000)
+  })
+})
+
+describe('payeeOf', () => {
+  const recap = { payerName: 'Fatou', payeePhone: '+237699000011' }
+
+  it('takes the API\'s payee', () => {
+    const payee = { name: 'Paul', role: 'TREASURER' as const, accounts: [], sendWithFees: true }
+    expect(payeeOf({ ...recap, payee })).toBe(payee)
+  })
+
+  it('an older API build: the one who advanced it, on the number given', () => {
+    expect(payeeOf({ ...recap, payee: undefined })).toEqual({
+      name: 'Fatou',
+      role: 'PAYER',
+      accounts: [{ number: '+237699000011', accountName: null, provider: null }],
+      sendWithFees: false,
+    })
+    expect(payeeOf({ ...recap, payeePhone: null }).accounts).toEqual([])
   })
 })

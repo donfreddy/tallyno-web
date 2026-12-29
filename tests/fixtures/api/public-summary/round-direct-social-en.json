@@ -1,0 +1,51 @@
+{
+  "token": "tok123456789",
+  "level": "SOCIAL",
+  "language": "en",
+  "scope": "expense",
+  "expenseId": "e-1",
+  "groupId": "g-1",
+  "groupName": "Tontine des amies",
+  "currency": "XAF",
+  "description": "Tour 4",
+  "category": "tontine",
+  "categoryEmoji": "📦",
+  "totalAmount": 75000,
+  "payerName": "Esther Ngo",
+  "payeePhone": "+237699000033",
+  "payee": {
+    "name": "Esther Ngo",
+    "role": "BENEFICIARY",
+    "accounts": [
+      {
+        "number": "+237699000033",
+        "accountName": null,
+        "provider": "MTN_MOMO"
+      }
+    ],
+    "sendWithFees": false
+  },
+  "date": "2026-11-21T10:00:00.000Z",
+  "status": "OPEN",
+  "visibility": "PUBLIC",
+  "amendmentCount": 0,
+  "round": {
+    "roundNumber": 4,
+    "paymentPhone": "+237699000033",
+    "dueDate": "2026-12-26T00:00:00.000Z"
+  },
+  "participants": [],
+  "myPart": null,
+  "progress": {
+    "confirmed": 0,
+    "pending": 2,
+    "total": 2
+  },
+  "pendingAmount": null,
+  "requiresViewerName": false,
+  "personal": false,
+  "shareText": "🤝 *Njangi* • Round 4 on Saturday 26 December\nPot for Esther Ngo (📱 +237699000033)\n💰 Contribution: *25,000 FCFA* each\n\n⏳ 2 payments pending • 50,000 FCFA still to pay\n\n📲 Follow the progress: app.tallyno.com/s/tok123456789\n\n_Managed with Tallyno_ • tallyno.com/wa",
+  "shareUrl": "https://app.tallyno.com/s/tok123456789",
+  "whatsappLink": "https://wa.me/?text=%F0%9F%A4%9D%20*Njangi*%20%E2%80%A2%20Round%204%20on%20Saturday%2026%20December%0APot%20for%20Esther%20Ngo%20(%F0%9F%93%B1%20%2B237699000033)%0A%F0%9F%92%B0%20Contribution%3A%20*25%2C000%20FCFA*%20each%0A%0A%E2%8F%B3%202%20payments%20pending%20%E2%80%A2%2050%2C000%20FCFA%20still%20to%20pay%0A%0A%F0%9F%93%B2%20Follow%20the%20progress%3A%20app.tallyno.com%2Fs%2Ftok123456789%0A%0A_Managed%20with%20Tallyno_%20%E2%80%A2%20tallyno.com%2Fwa",
+  "charCount": 265
+}
