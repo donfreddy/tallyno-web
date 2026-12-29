@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { captureBody, provenance, referringDomain, trackedLevel, trackedPath, withProvenance } from '../app/utils/analytics'
+import { captureBody, missingAnalyticsKey, provenance, referringDomain, trackedLevel, trackedPath, withProvenance } from '../app/utils/analytics'
 
 describe('trackedPath', () => {
   it('never sends a recap token', () => {
@@ -80,5 +80,18 @@ describe('trackedLevel', () => {
     expect(trackedLevel('private')).toBeNull()
     expect(trackedLevel('PrivTok123')).toBeNull()
     expect(trackedLevel({ level: 'SOCIAL' })).toBeNull()
+  })
+})
+
+describe('missingAnalyticsKey', () => {
+  it('stops a production build without the key', () => {
+    expect(missingAnalyticsKey({ vercelEnv: 'production' })).toMatch(/NUXT_PUBLIC_POSTHOG_KEY/)
+    expect(missingAnalyticsKey({ vercelEnv: 'production', key: '  ' })).not.toBeNull()
+  })
+
+  it('lets a production build with the key, a preview or a local build go', () => {
+    expect(missingAnalyticsKey({ vercelEnv: 'production', key: 'phc_x' })).toBeNull()
+    expect(missingAnalyticsKey({ vercelEnv: 'preview' })).toBeNull()
+    expect(missingAnalyticsKey({})).toBeNull()
   })
 })

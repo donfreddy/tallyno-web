@@ -62,3 +62,13 @@ export function withProvenance(href: string, via: string): string {
   url.searchParams.set('via', via)
   return url.href
 }
+
+/**
+ * Why a build must stop, or null. A production deploy without the PostHog
+ * key would count nothing, silently. Preview and local builds go on.
+ */
+export function missingAnalyticsKey(env: { key?: string, vercelEnv?: string }): string | null {
+  if (env.vercelEnv !== 'production') return null
+  if ((env.key ?? '').trim() !== '') return null
+  return 'NUXT_PUBLIC_POSTHOG_KEY is empty: set it in Vercel (Production) before deploying, or no recap page is counted.'
+}
