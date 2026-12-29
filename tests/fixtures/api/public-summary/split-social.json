@@ -1,0 +1,47 @@
+{
+  "token": "tok123456789",
+  "level": "SOCIAL",
+  "language": "fr",
+  "scope": "expense",
+  "expenseId": "e-1",
+  "groupId": "g-1",
+  "groupName": "Coloc Bastos",
+  "currency": "XAF",
+  "description": "Resto",
+  "category": "food",
+  "categoryEmoji": "🍔",
+  "totalAmount": 30000,
+  "payerName": "Fatou",
+  "payeePhone": "+237699000011",
+  "payee": {
+    "name": "Fatou",
+    "role": "PAYER",
+    "accounts": [
+      {
+        "number": "+237699000011",
+        "accountName": "Fatou N.",
+        "provider": "MTN_MOMO"
+      }
+    ],
+    "sendWithFees": false
+  },
+  "date": "2026-11-21T10:00:00.000Z",
+  "status": "OPEN",
+  "visibility": "PUBLIC",
+  "amendmentCount": 0,
+  "round": null,
+  "participants": [],
+  "myPart": null,
+  "progress": {
+    "confirmed": 1,
+    "pending": 3,
+    "total": 4
+  },
+  "pendingAmount": null,
+  "requiresViewerName": false,
+  "personal": false,
+  "shareText": "🍔 *Resto* • samedi 21 novembre\nTotal : *30 000 FCFA* • Payé par Fatou\n\n📲 Le détail : app.tallyno.com/s/tok123456789\n\n_Géré avec Tallyno_ • tallyno.com/wa",
+  "shareUrl": "https://app.tallyno.com/s/tok123456789",
+  "whatsappLink": "https://wa.me/?text=%F0%9F%8D%94%20*Resto*%20%E2%80%A2%20samedi%2021%20novembre%0ATotal%20%3A%20*30%E2%80%AF000%20FCFA*%20%E2%80%A2%20Pay%C3%A9%20par%20Fatou%0A%0A%F0%9F%93%B2%20Le%20d%C3%A9tail%20%3A%20app.tallyno.com%2Fs%2Ftok123456789%0A%0A_G%C3%A9r%C3%A9%20avec%20Tallyno_%20%E2%80%A2%20tallyno.com%2Fwa",
+  "charCount": 155
+}

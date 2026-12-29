@@ -10,8 +10,35 @@ export interface PublicParticipant {
   settled?: boolean
   /** DETAILED participants, and myPart on a PRIVATE link. */
   amount?: number
-  /** True for the participant matching ?viewerName=. */
+  /** True for the participant the viewer picked (?viewerId=, or ?viewerName= on old links). */
   isMe?: boolean
+  /** DETAILED and myPart: sent, waiting for the payee's confirmation. Never ask again. */
+  sent?: boolean
+  /**
+   * DETAILED and myPart, split expenses: what is left to give the payer once
+   * the group's balance is counted (at most [amount], 0 when settled).
+   */
+  due?: number
+  /** DETAILED and myPart: the one who advanced the money owes nothing. */
+  isPayer?: boolean
+}
+
+/** A Mobile Money account of the payee. */
+export interface PayeeAccount {
+  number: string
+  /** The name the operator shows before the transfer is confirmed. */
+  accountName: string | null
+  provider: string | null
+}
+
+/** Who the money goes to: with a treasurer, never the beneficiary. */
+export interface PublicPayee {
+  name: string
+  role: 'PAYER' | 'BENEFICIARY' | 'TREASURER'
+  /** Default first. */
+  accounts: PayeeAccount[]
+  /** The réunion's rule: send with the cash-out fee on top. */
+  sendWithFees: boolean
 }
 
 export interface PublicExpenseSummary {
@@ -31,6 +58,8 @@ export interface PublicExpenseSummary {
   payerName: string
   /** Mobile Money number of the payee, for the payment deep links. */
   payeePhone: string | null
+  /** Who to pay, and how. Older API builds did not send it: [payerName] and [payeePhone]. */
+  payee?: PublicPayee | null
   date: string
   status: 'OPEN' | 'LOCKED' | 'CANCELLED'
   visibility: 'PUBLIC' | 'SEALED'
@@ -98,6 +127,9 @@ export interface RecapParticipant {
   settled?: boolean
   amount?: number
   isMe?: boolean
+  sent?: boolean
+  due?: number
+  isPayer?: boolean
 }
 
 export interface ExpenseRecap extends Omit<PublicExpenseSummary, 'participants'> {

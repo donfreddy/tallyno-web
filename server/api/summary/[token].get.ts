@@ -7,6 +7,7 @@ import {
   toExpenseRecap,
   upstreamError,
   upstreamStatus,
+  viewerQuery,
 } from '../../utils/recap'
 
 export default defineEventHandler(async (event) => {
@@ -14,8 +15,7 @@ export default defineEventHandler(async (event) => {
   const token = getRouterParam(event, 'token')
   if (!isPlausibleToken(token)) throw createError({ statusCode: 404, statusMessage: 'Not Found' })
 
-  const query = getQuery(event)
-  const viewerName = typeof query.viewerName === 'string' && query.viewerName ? query.viewerName.slice(0, 80) : null
+  const viewer = viewerQuery(getQuery(event))
   const url = publicApiUrl(apiBase, `summary/${encodeURIComponent(token)}`)
   const fail = (e: unknown) => {
     const status = upstreamStatus(e)
@@ -25,12 +25,12 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const raw = await $fetch<PublicExpenseSummary>(url, { query: viewerName ? { viewerName } : undefined, timeout: UPSTREAM_TIMEOUT_MS })
+    const raw = await $fetch<PublicExpenseSummary>(url, { query: viewer, timeout: UPSTREAM_TIMEOUT_MS })
     return toExpenseRecap(raw)
   }
   catch (e) {
-    // Unknown name on a PRIVATE link: hand back the list so the page can ask again.
-    if (viewerName && upstreamStatus(e) === 400) {
+    // Unknown viewer on a PRIVATE link: hand back the list so the page can ask again.
+    if (viewer && upstreamStatus(e) === 400) {
       try {
         return toExpenseRecap(await $fetch<PublicExpenseSummary>(url, { timeout: UPSTREAM_TIMEOUT_MS }), true)
       }

@@ -6,6 +6,7 @@ import {
   toExpenseRecap,
   toGroupRecap,
   upstreamError,
+  viewerQuery,
 } from '../server/utils/recap'
 import type { PublicExpenseSummary, PublicGroupSummary, SummaryLevel } from '../app/types/summary'
 
@@ -154,5 +155,22 @@ describe('upstreamError', () => {
     expect(upstreamError({ response: { status: 404 } })).toEqual({ statusCode: 404, statusMessage: 'Not Found' })
     expect(upstreamError({ response: { status: 500 } })).toEqual({ statusCode: 502, statusMessage: 'Bad Gateway' })
     expect(upstreamError(new Error('ECONNREFUSED'))).toEqual({ statusCode: 502, statusMessage: 'Bad Gateway' })
+  })
+})
+
+describe('viewerQuery', () => {
+  it('forwards the row picked, by id, before any name', () => {
+    expect(viewerQuery({ viewerId: 'm_2', viewerName: 'Marie' })).toEqual({ viewerId: 'm_2' })
+  })
+
+  it('an older page that sends a name: the name, cut to 80 characters', () => {
+    expect(viewerQuery({ viewerName: 'Marie' })).toEqual({ viewerName: 'Marie' })
+    expect(viewerQuery({ viewerName: 'x'.repeat(200) })).toEqual({ viewerName: 'x'.repeat(80) })
+  })
+
+  it('drops an id that is not a plain id, and an empty ask', () => {
+    expect(viewerQuery({ viewerId: '../admin', viewerName: 'Marie' })).toEqual({ viewerName: 'Marie' })
+    expect(viewerQuery({ viewerId: ['a', 'b'] })).toBeUndefined()
+    expect(viewerQuery({})).toBeUndefined()
   })
 })

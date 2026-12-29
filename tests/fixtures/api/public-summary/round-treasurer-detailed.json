@@ -1,0 +1,93 @@
+{
+  "token": "tok123456789",
+  "level": "DETAILED",
+  "language": "fr",
+  "scope": "expense",
+  "expenseId": "e-1",
+  "groupId": "g-1",
+  "groupName": "Tontine des amies",
+  "currency": "XAF",
+  "description": "Tour 3",
+  "category": "tontine",
+  "categoryEmoji": "📦",
+  "totalAmount": 100000,
+  "payerName": "Esther Ngo",
+  "payeePhone": "+237699000031",
+  "payee": {
+    "name": "Paul",
+    "role": "TREASURER",
+    "accounts": [
+      {
+        "number": "+237699000031",
+        "accountName": "Paul T.",
+        "provider": "MTN_MOMO"
+      },
+      {
+        "number": "+237655000032",
+        "accountName": "Paul T.",
+        "provider": "ORANGE_MONEY"
+      }
+    ],
+    "sendWithFees": true
+  },
+  "date": "2026-11-21T10:00:00.000Z",
+  "status": "OPEN",
+  "visibility": "PUBLIC",
+  "amendmentCount": 0,
+  "round": {
+    "roundNumber": 3,
+    "paymentPhone": "+237699000031",
+    "dueDate": "2026-11-28T00:00:00.000Z"
+  },
+  "participants": [
+    {
+      "id": "p-esther",
+      "name": "Esther Ngo",
+      "settled": false,
+      "sent": false,
+      "isPayer": false,
+      "isMe": false,
+      "amount": 25000
+    },
+    {
+      "id": "p-awa",
+      "name": "Awa",
+      "settled": false,
+      "sent": true,
+      "isPayer": false,
+      "isMe": false,
+      "amount": 25000
+    },
+    {
+      "id": "p-bob",
+      "name": "Bob",
+      "settled": true,
+      "sent": false,
+      "isPayer": false,
+      "isMe": false,
+      "amount": 25000
+    },
+    {
+      "id": "p-nameless",
+      "name": "Membre •••456",
+      "settled": false,
+      "sent": false,
+      "isPayer": false,
+      "isMe": false,
+      "amount": 25000
+    }
+  ],
+  "myPart": null,
+  "progress": {
+    "confirmed": 1,
+    "pending": 3,
+    "total": 4
+  },
+  "pendingAmount": 75000,
+  "requiresViewerName": false,
+  "personal": false,
+  "shareText": "🤝 *Tontine* • Tour 3 du samedi 28 novembre\nPot pour Esther Ngo\nÀ remettre au trésorier, Paul (📱 +237699000031)\n\n📌 *Répartition*\n• Esther Ngo → 25 000 FCFA\n• Awa → 25 000 FCFA\n• Bob → 25 000 FCFA\n• Membre •••456 → 25 000 FCFA\n\n✅ *Confirmés (1)*\n• Bob\n\n⏳ *En attente (3)*\n• Esther Ngo\n• Awa\n• Membre •••456\n\n📲 app.tallyno.com/s/tok123456789\n\n_Géré avec Tallyno_ • tallyno.com/wa",
+  "shareUrl": "https://app.tallyno.com/s/tok123456789",
+  "whatsappLink": "https://wa.me/?text=%F0%9F%A4%9D%20*Tontine*%20%E2%80%A2%20Tour%203%20du%20samedi%2028%20novembre%0APot%20pour%20Esther%20Ngo%0A%C3%80%20remettre%20au%20tr%C3%A9sorier%2C%20Paul%20(%F0%9F%93%B1%20%2B237699000031)%0A%0A%F0%9F%93%8C%20*R%C3%A9partition*%0A%E2%80%A2%20Esther%20Ngo%20%E2%86%92%2025%E2%80%AF000%20FCFA%0A%E2%80%A2%20Awa%20%E2%86%92%2025%E2%80%AF000%20FCFA%0A%E2%80%A2%20Bob%20%E2%86%92%2025%E2%80%AF000%20FCFA%0A%E2%80%A2%20Membre%20%E2%80%A2%E2%80%A2%E2%80%A2456%20%E2%86%92%2025%E2%80%AF000%20FCFA%0A%0A%E2%9C%85%20*Confirm%C3%A9s%20(1)*%0A%E2%80%A2%20Bob%0A%0A%E2%8F%B3%20*En%20attente%20(3)*%0A%E2%80%A2%20Esther%20Ngo%0A%E2%80%A2%20Awa%0A%E2%80%A2%20Membre%20%E2%80%A2%E2%80%A2%E2%80%A2456%0A%0A%F0%9F%93%B2%20app.tallyno.com%2Fs%2Ftok123456789%0A%0A_G%C3%A9r%C3%A9%20avec%20Tallyno_%20%E2%80%A2%20tallyno.com%2Fwa",
+  "charCount": 380
+}

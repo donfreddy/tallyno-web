@@ -1,4 +1,4 @@
-import type { ExpenseRecap, RecapParticipant, SummaryLevel } from '../types/summary'
+import type { ExpenseRecap, PayeeAccount, RecapParticipant, SummaryLevel } from '../types/summary'
 
 /**
  * Pure view rules for the recap pages, kept free of Vue and Nuxt so they can
@@ -15,12 +15,26 @@ export function isRound(expense: Pick<ExpenseRecap, 'round'>): boolean {
   return expense.round !== null
 }
 
-/** The viewer's line: myPart on PRIVATE links, the isMe row on DETAILED ones. */
-export function findMe(recap: Pick<ExpenseRecap, 'myPart' | 'participants'>): RecapParticipant | null {
-  return recap.myPart ?? recap.participants.find(p => p.isMe) ?? null
+/**
+ * The viewer's line: myPart on PRIVATE links, the isMe row on DETAILED ones.
+ * An API build that does not mark the row yet: the row picked, by id, then
+ * by name (links shared before the id).
+ */
+export function findMe(
+  recap: Pick<ExpenseRecap, 'myPart' | 'participants'>,
+  viewer: { id?: string | null, name?: string | null } = {},
+): RecapParticipant | null {
+  if (recap.myPart) return recap.myPart
+  const marked = recap.participants.find(p => p.isMe)
+  if (marked) return marked
+  // Only rows that carry an amount (DETAILED): a PRIVATE picker row is no answer.
+  const rows = recap.participants.filter(p => typeof p.amount === 'number')
+  if (viewer.id) return rows.find(p => p.id === viewer.id) ?? null
+  if (viewer.name) return rows.find(p => p.name === viewer.name) ?? null
+  return null
 }
 
-export type MyPartState = 'no-amounts' | 'unknown-name' | 'pick-name' | 'is-payer' | 'owes' | 'settled'
+export type MyPartState = 'no-amounts' | 'unknown-name' | 'pick-name' | 'is-payer' | 'owes' | 'sent' | 'settled'
 
 /** What the personal page (/s/:token/me) should show. */
 export function myPartState(input: {
@@ -42,8 +56,33 @@ export function myPartState(input: {
     if (!input.viewerName) return 'pick-name'
     if (!input.me || typeof input.me.amount !== 'number') return 'unknown-name'
   }
-  if (input.me.name === input.payerName) return 'is-payer'
-  return input.me.settled ? 'settled' : 'owes'
+  // Older API builds did not say who advanced it: the payer's name then.
+  const isPayer = input.me.isPayer ?? input.me.name === input.payerName
+  if (isPayer) return 'is-payer'
+  if (input.me.settled) return 'settled'
+  // Sent and waiting for the payee: never ask for it again.
+  return input.me.sent ? 'sent' : 'owes'
+}
+
+/** What is left to pay: for a split share, what the group's balance leaves. */
+export function amountDue(me: Pick<RecapParticipant, 'amount' | 'due'>): number | undefined {
+  return typeof me.due === 'number' ? me.due : me.amount
+}
+
+/**
+ * Who the money goes to, and how: the API's payee, else (older builds) the
+ * one who advanced it on the number given.
+ */
+export function payeeOf(
+  expense: Pick<ExpenseRecap, 'payee' | 'payerName' | 'payeePhone'>,
+): { name: string, role: 'PAYER' | 'BENEFICIARY' | 'TREASURER', accounts: PayeeAccount[], sendWithFees: boolean } {
+  if (expense.payee) return expense.payee
+  return {
+    name: expense.payerName,
+    role: 'PAYER',
+    accounts: expense.payeePhone ? [{ number: expense.payeePhone, accountName: null, provider: null }] : [],
+    sendWithFees: false,
+  }
 }
 
 const CAMEROON = /^(?:\+237|00237|237)?(6\d{8})$/

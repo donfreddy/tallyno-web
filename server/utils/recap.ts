@@ -107,6 +107,17 @@ export function isPlausibleToken(token: string | undefined): token is string {
   return typeof token === 'string' && /^[A-Za-z0-9_-]{6,64}$/.test(token)
 }
 
+/**
+ * Who asks, as the API reads it: the row picked by id first (two members can share a name), else the name typed by
+ * an older page. Anything else is dropped rather than forwarded.
+ */
+export function viewerQuery(query: Record<string, unknown>): { viewerId: string } | { viewerName: string } | undefined {
+  const { viewerId, viewerName } = query
+  if (typeof viewerId === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(viewerId)) return { viewerId }
+  if (typeof viewerName === 'string' && viewerName) return { viewerName: viewerName.slice(0, 80) }
+  return undefined
+}
+
 const STATUS_TEXT: Record<number, string> = {
   400: 'Bad Request',
   404: 'Not Found',

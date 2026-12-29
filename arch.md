@@ -1,10 +1,10 @@
 # Architecture
 
 ```
-tallyno-web/                     Nuxt 4 + Nuxt UI + Tailwind 4
+tallyno-web/                     Nuxt 4 + Tailwind 4, no component library
 ├── nuxt.config.ts               runtime config, security headers, SSR route rules
 ├── server/
-│   ├── api/summary/[token].get.ts  proxy to GET /v1/public/summary/:token (?viewerName=)
+│   ├── api/summary/[token].get.ts  proxy to GET /v1/public/summary/:token (?viewerId=, else ?viewerName=)
 │   ├── api/groups/[token].get.ts   proxy to GET /v1/public/groups/:token
 │   └── utils/recap.ts              filters by level, maps errors (tests/recap.test.ts)
 └── app/
@@ -17,7 +17,7 @@ tallyno-web/                     Nuxt 4 + Nuxt UI + Tailwind 4
     │   ├── summary/             SummaryHeader, SummarySkeleton
     │   ├── ProgressCard         counts only, safe on SOCIAL links
     │   ├── ParticipantList      names, status, amounts (DETAILED only)
-    │   ├── PayInstructions      payee number and amount with copy buttons
+    │   ├── PayInstructions      payee (or treasurer) accounts and amount with copy buttons
     │   ├── CopyField, ShareSummary, InstallCta, BrandMark
     │   ├── MemberAvatar, StatusLabel, AppIcon   shared pieces, the marketing site's look
     │   └── SummaryState         410 / 404 / 5xx messages, sets the HTTP status
@@ -35,7 +35,7 @@ tallyno-web/                     Nuxt 4 + Nuxt UI + Tailwind 4
 - The root redirects to the marketing site, so the app works on its own subdomain or behind a path-based router. With a
   path router, send `/s/`, `/g/`, `/api/`, `/_nuxt/`, `/og-default.png` and the favicons to this app, everything else
   to the marketing site.
-- Nuxt UI stays, though only `<UApp>` is used today: the planned "manage from the web" screens need its forms, modals
-  and toasts.
+- No component library: Nuxt UI was dropped on 2026-12-27 for a faster first paint on low-end phones (README, Stack).
+  The planned "manage from the web" screens will pick their tools when they come.
 - Same look as the marketing site: its tokens (`page`, `ink`, `line`, petrol scale), Space Grotesk for titles and
   amounts (self hosted in `public/fonts`, OFL), DM Sans for text, one easing curve. Change both together.
