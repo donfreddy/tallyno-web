@@ -42,6 +42,8 @@ export default defineNuxtConfig({
     },
     '/s/**': { ssr: true },
     '/g/**': { ssr: true },
+    // A paper attestation checked by its number: a browser page, never the app.
+    '/a/**': { ssr: true },
     // Recaps carry names and amounts: keep them out of search engines, and
     // never leak the token in the Referer when someone follows a link out.
     '/**': {

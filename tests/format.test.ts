@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatAmount, formatDate, getInitials } from '../app/utils/format'
+import { formatAmount, formatDate, formatDay, getInitials } from '../app/utils/format'
 
 describe('formatDate', () => {
   it('prints the Cameroon date, not the server one', () => {
@@ -9,6 +9,13 @@ describe('formatDate', () => {
 
   it('writes the day before the month in English too', () => {
     expect(formatDate('2026-11-24T23:30:00Z', 'en')).toBe('Wednesday 25 November')
+  })
+})
+
+describe('formatDay', () => {
+  it('writes the full Cameroon date, year included', () => {
+    expect(formatDay('2026-12-28T23:30:00Z')).toBe('29 décembre 2026')
+    expect(formatDay('2026-12-28T23:30:00Z', 'en')).toBe('29 December 2026')
   })
 })
 

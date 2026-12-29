@@ -27,6 +27,16 @@ export function formatDate(isoString: string, lang: Lang = 'fr'): string {
   }).format(new Date(isoString))
 }
 
+/** A full date, year included: "29 décembre 2026", "29 December 2026". */
+export function formatDay(isoString: string, lang: Lang = 'fr'): string {
+  return new Intl.DateTimeFormat(INTL_LOCALE[lang], {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Africa/Douala',
+  }).format(new Date(isoString))
+}
+
 export function getInitials(name: string): string {
   return name.split(' ').filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 2)
 }
