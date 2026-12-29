@@ -369,8 +369,8 @@ const en: Messages = {
     title: 'Certificate of good standing',
     number: code => `No. ${code}`,
     intro: (group, member, since) =>
-      `The bureau of the njangi "${group}" certifies that ${member} has been a member since ${since}.`,
-    introNoDate: (group, member) => `The bureau of the njangi "${group}" certifies that ${member} is a member.`,
+      `The committee of the njangi "${group}" certifies that ${member} has been a member since ${since}.`,
+    introNoDate: (group, member) => `The committee of the njangi "${group}" certifies that ${member} is a member.`,
     cyclesTitle: 'Their contributions, cycle by cycle',
     cycle: n => `Cycle ${n}`,
     period: (start, end) => `${start} to ${end}`,
@@ -381,7 +381,7 @@ const en: Messages = {
     missed: 'Missed',
     owed: 'Still owed the day it was issued',
     nothingOwed: 'Nothing',
-    bureau: 'For the bureau',
+    bureau: 'For the committee',
     issuedOn: day => `Issued on ${day}`,
     validUntil: day => `Can be checked until ${day}`,
     snapshotNote:
