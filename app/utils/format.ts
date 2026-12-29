@@ -27,14 +27,19 @@ export function formatDate(isoString: string, lang: Lang = 'fr'): string {
   }).format(new Date(isoString))
 }
 
-/** A full date, year included: "29 décembre 2026", "29 December 2026". */
+/**
+ * A full date, year included: "29 décembre 2026", "29 December 2026".
+ * French writes the first of the month "1er", as the paper does: the two
+ * are read side by side.
+ */
 export function formatDay(isoString: string, lang: Lang = 'fr'): string {
-  return new Intl.DateTimeFormat(INTL_LOCALE[lang], {
+  const day = new Intl.DateTimeFormat(INTL_LOCALE[lang], {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
     timeZone: 'Africa/Douala',
   }).format(new Date(isoString))
+  return lang === 'fr' ? day.replace(/^1 /, '1er ') : day
 }
 
 export function getInitials(name: string): string {

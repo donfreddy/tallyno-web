@@ -22,8 +22,11 @@ const stats = (c: PublicAttestation['cycles'][number]) => [
 ]
 
 // No name in the title: it ends up in the history of a shared computer.
+// Nor in the preview of the link, which says what the page is for.
 useSeoMeta({
   title: () => (attestation.value ? t.value.attestation.seoTitle : t.value.attestation.seoFallback),
+  description: () => t.value.attestation.seoDescription,
+  ogDescription: () => t.value.attestation.seoDescription,
 })
 </script>
 

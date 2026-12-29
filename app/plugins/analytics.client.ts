@@ -5,7 +5,8 @@ import { captureBody, provenance, referringDomain, trackedLevel, trackedPath } f
  * storing anything on the phone: a random id lives as long as the tab, so a
  * visitor counts once per link opened. Off without NUXT_PUBLIC_POSTHOG_KEY,
  * or when the browser asks not to be tracked (Global Privacy Control, Do
- * Not Track). Recap tokens never leave the page (trackedPath).
+ * Not Track). Recap tokens and attestation numbers never leave the page
+ * (trackedPath).
  *
  * A tap counts when the element (or a parent) has data-track="<event>",
  * with data-pos and data-target. The marketing site uses the same events.

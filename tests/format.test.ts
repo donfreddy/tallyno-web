@@ -17,6 +17,14 @@ describe('formatDay', () => {
     expect(formatDay('2026-12-28T23:30:00Z')).toBe('29 décembre 2026')
     expect(formatDay('2026-12-28T23:30:00Z', 'en')).toBe('29 December 2026')
   })
+
+  it('writes the first of the month as the paper does', () => {
+    expect(formatDay('2027-01-01T10:00:00Z')).toBe('1er janvier 2027')
+    expect(formatDay('2027-01-01T10:00:00Z', 'en')).toBe('1 January 2027')
+    // Only the first: the 11th and the 21st stay plain.
+    expect(formatDay('2027-01-11T10:00:00Z')).toBe('11 janvier 2027')
+    expect(formatDay('2027-01-21T10:00:00Z')).toBe('21 janvier 2027')
+  })
 })
 
 describe('formatAmount', () => {
