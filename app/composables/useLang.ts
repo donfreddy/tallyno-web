@@ -18,6 +18,7 @@ export function useFormat() {
   return {
     amount: (amount: number, currency?: string) => formatAmount(amount, currency, lang.value),
     date: (iso: string) => formatDate(iso, lang.value),
+    day: (iso: string) => formatDay(iso, lang.value),
   }
 }
 

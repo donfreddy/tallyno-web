@@ -168,6 +168,49 @@ const fr = {
     shareTitle: 'Partager ce bilan',
     installCta: 'Avec l\'app, tu ajoutes les dépenses et tu suis tous tes groupes.',
   },
+  /**
+   * The page a paper attestation is checked on (/a/:code). Its reader is
+   * often outside the tontine (a landlord, another tontine, a lender): the
+   * sentences state, and speak to nobody in particular.
+   */
+  attestation: {
+    seoTitle: 'Attestation vérifiée',
+    seoFallback: 'Vérifier une attestation',
+    verified: 'Attestation authentique',
+    verifiedText:
+      'Ce document a bien été émis avec Tallyno. Le numéro, les noms et les chiffres ci-dessous doivent être les mêmes que sur le papier.',
+    title: 'Attestation de régularité',
+    number: (code: string) => `N° ${code}`,
+    intro: (group: string, member: string, since: string) =>
+      `Le bureau de la tontine « ${group} » atteste que ${member} en est membre depuis le ${since}.`,
+    introNoDate: (group: string, member: string) =>
+      `Le bureau de la tontine « ${group} » atteste que ${member} en est membre.`,
+    cyclesTitle: 'Ses cotisations, cycle par cycle',
+    cycle: (n: number) => `Cycle ${n}`,
+    period: (start: string, end: string) => `Du ${start} au ${end}`,
+    periodRunning: (start: string) => `Depuis le ${start}, en cours`,
+    due: 'Cotisations',
+    onTime: 'À l\'heure',
+    late: 'En retard',
+    missed: 'Manquées',
+    owed: 'Reste dû le jour de l\'attestation',
+    nothingOwed: 'Rien',
+    bureau: 'Pour le bureau',
+    issuedOn: (day: string) => `Émise le ${day}`,
+    validUntil: (day: string) => `Vérifiable jusqu\'au ${day}`,
+    snapshotNote:
+      'Ces chiffres sont ceux du jour où l\'attestation a été faite. Ce qui a été payé ou dû depuis n\'y figure pas : une attestation récente le dira.',
+    factsNote:
+      'Une cotisation est à l\'heure quand elle est déclarée au plus tard le jour du tour. Ce document reprend les cotisations enregistrées ; il ne juge personne.',
+    installCta: 'Tallyno tient les comptes de la tontine : qui a cotisé, qui doit, et le papier qui le prouve.',
+    notFoundTitle: 'Attestation introuvable',
+    notFoundText:
+      'Aucune attestation ne porte ce numéro. Relis-le sur le papier, caractère par caractère. S\'il est juste, ce document ne peut pas être vérifié : mieux vaut en demander un récent.',
+    expiredTitle: 'Cette attestation a plus d\'un an',
+    expiredText: 'Une attestation se vérifie pendant un an. Mieux vaut en demander une récente.',
+    unavailableTitle: 'Vérification indisponible pour le moment',
+    unavailableText: 'Nous n\'arrivons pas à retrouver cette attestation. Réessaie dans quelques minutes.',
+  },
 }
 
 export type Messages = typeof fr
@@ -316,6 +359,43 @@ const en: Messages = {
     socialNote: 'This link shows the members of the group, not the balances. Everyone\'s balance is in the Tallyno app.',
     shareTitle: 'Share this summary',
     installCta: 'With the app, you add expenses and follow all your groups.',
+  },
+  attestation: {
+    seoTitle: 'Certificate checked',
+    seoFallback: 'Check a certificate',
+    verified: 'Genuine certificate',
+    verifiedText:
+      'This document was issued with Tallyno. The number, the names and the figures below must be the same as on the paper.',
+    title: 'Certificate of good standing',
+    number: code => `No. ${code}`,
+    intro: (group, member, since) =>
+      `The committee of the njangi "${group}" certifies that ${member} has been a member since ${since}.`,
+    introNoDate: (group, member) => `The committee of the njangi "${group}" certifies that ${member} is a member.`,
+    cyclesTitle: 'Their contributions, cycle by cycle',
+    cycle: n => `Cycle ${n}`,
+    period: (start, end) => `${start} to ${end}`,
+    periodRunning: start => `Since ${start}, in progress`,
+    due: 'Contributions',
+    onTime: 'On time',
+    late: 'Late',
+    missed: 'Missed',
+    owed: 'Still owed the day it was issued',
+    nothingOwed: 'Nothing',
+    bureau: 'For the committee',
+    issuedOn: day => `Issued on ${day}`,
+    validUntil: day => `Can be checked until ${day}`,
+    snapshotNote:
+      'These are the figures of the day the certificate was made. What was paid or owed since isn\'t in it: a recent certificate will say.',
+    factsNote:
+      'A contribution is on time when it is declared on the round day at the latest. This document lists the contributions recorded; it judges no one.',
+    installCta: 'Tallyno keeps the njangi\'s books: who contributed, who owes, and the paper that proves it.',
+    notFoundTitle: 'Certificate not found',
+    notFoundText:
+      'No certificate bears this number. Read it again on the paper, character by character. If it\'s right, this document can\'t be checked: better ask for a recent one.',
+    expiredTitle: 'This certificate is over a year old',
+    expiredText: 'A certificate can be checked for a year. Better ask for a recent one.',
+    unavailableTitle: 'Checking isn\'t available right now',
+    unavailableText: 'We can\'t find this certificate at the moment. Try again in a few minutes.',
   },
 }
 
