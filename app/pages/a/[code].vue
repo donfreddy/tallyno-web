@@ -3,8 +3,12 @@ import type { PublicAttestation } from '~/types/attestation'
 
 /**
  * Where a paper attestation is checked: the number printed on it (or its
- * QR code) opens what the bureau certified that day, to compare with the
+ * QR code) opens what Tallyno recorded that day, to compare with the
  * paper. Nothing here is live, and nothing else of the group is shown.
+ *
+ * Any member prints their own attestation: the page says the document is
+ * recorded, never that the bureau attests. The bureau's word is its
+ * signature on the paper.
  */
 const route = useRoute()
 const code = route.params.code as string
@@ -19,6 +23,8 @@ const stats = (c: PublicAttestation['cycles'][number]) => [
   { label: t.value.attestation.onTime, value: c.onTime },
   { label: t.value.attestation.late, value: c.late },
   { label: t.value.attestation.missed, value: c.missed },
+  // Declared, waiting for the treasurer: said only when something waits.
+  ...(c.pending > 0 ? [{ label: t.value.attestation.pending, value: c.pending }] : []),
 ]
 
 // No name in the title: it ends up in the history of a shared computer.
@@ -83,6 +89,16 @@ useSeoMeta({
           {{ attestation.owed > 0 ? format.amount(attestation.owed, attestation.currency) : t.attestation.nothingOwed }}
         </dd>
       </div>
+      <div v-if="attestation.unconfirmed > 0" class="flex items-baseline justify-between gap-3 px-4 py-3.5">
+        <dt class="text-ink-2">{{ t.attestation.unconfirmed }}</dt>
+        <dd class="amount shrink-0 font-semibold">{{ format.amount(attestation.unconfirmed, attestation.currency) }}</dd>
+      </div>
+      <div class="flex items-baseline justify-between gap-3 px-4 py-3.5">
+        <dt class="text-ink-2">{{ t.attestation.finesOwed }}</dt>
+        <dd class="amount shrink-0 font-semibold">
+          {{ attestation.finesOwed > 0 ? format.amount(attestation.finesOwed, attestation.currency) : t.attestation.noFine }}
+        </dd>
+      </div>
       <div v-if="attestation.bureau.length" class="flex items-baseline justify-between gap-3 px-4 py-3.5">
         <dt class="shrink-0 text-ink-2">{{ t.attestation.bureau }}</dt>
         <dd class="text-right font-semibold">{{ attestation.bureau.join(', ') }}</dd>
@@ -93,6 +109,7 @@ useSeoMeta({
       <p class="font-semibold text-ink">
         {{ t.attestation.issuedOn(format.day(attestation.issuedAt)) }} • {{ t.attestation.validUntil(format.day(attestation.validUntil)) }}
       </p>
+      <p class="text-ink">{{ t.attestation.signedNote }}</p>
       <p>{{ t.attestation.snapshotNote }}</p>
       <p>{{ t.attestation.factsNote }}</p>
     </div>

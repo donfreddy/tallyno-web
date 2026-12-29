@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { attestationCodeOf, formatAttestationCode, toAttestation } from '../app/utils/attestation'
 import type { PublicAttestation } from '../app/types/attestation'
 import { formatDay } from '../app/utils/format'
+import { MESSAGES } from '../app/i18n/messages'
 
 const raw = (): PublicAttestation => ({
   code: '7KQ2M9XA4TBC',
@@ -9,10 +10,12 @@ const raw = (): PublicAttestation => ({
   memberName: 'Awa Ngo',
   since: '2025-01-05T11:00:00.000Z',
   cycles: [
-    { cycleNumber: 1, start: '2025-01-05T11:00:00.000Z', end: '2025-12-05T11:00:00.000Z', running: false, due: 11, onTime: 10, late: 1, missed: 0 },
-    { cycleNumber: 2, start: '2026-01-05T11:00:00.000Z', end: null, running: true, due: 10, onTime: 10, late: 0, missed: 0 },
+    { cycleNumber: 1, start: '2025-01-05T11:00:00.000Z', end: '2025-12-05T11:00:00.000Z', running: false, due: 11, onTime: 10, late: 1, missed: 0, pending: 0 },
+    { cycleNumber: 2, start: '2026-01-05T11:00:00.000Z', end: null, running: true, due: 10, onTime: 9, late: 0, missed: 0, pending: 1 },
   ],
-  owed: 0,
+  owed: 10_000,
+  unconfirmed: 10_000,
+  finesOwed: 25_000,
   currency: 'XAF',
   bureau: ['Paul Essomba', 'Rose Mballa'],
   issuedAt: '2026-12-29T09:00:00.000Z',
@@ -79,7 +82,19 @@ describe('toAttestation', () => {
       issuedAt: '2026-12-29T09:00:00.000Z',
       validUntil: '2027-12-29T09:00:00.000Z',
     } as PublicAttestation)
-    expect(out).toMatchObject({ cycles: [], bureau: [], owed: 0, since: null, currency: 'XAF' })
+    expect(out).toMatchObject({ cycles: [], bureau: [], owed: 0, unconfirmed: 0, finesOwed: 0, since: null, currency: 'XAF' })
+  })
+
+  it('keeps what is owed apart: contributions, the part to confirm, fines', () => {
+    const out = toAttestation(raw())!
+    expect(out).toMatchObject({ owed: 10_000, unconfirmed: 10_000, finesOwed: 25_000 })
+    expect(out.cycles[1]).toMatchObject({ onTime: 9, pending: 1 })
+  })
+
+  it('reads a cycle kept without its "to confirm" count as none waiting', () => {
+    const a = raw() as unknown as { cycles: Record<string, unknown>[] }
+    delete a.cycles[0]!.pending
+    expect(toAttestation(a as unknown as PublicAttestation)!.cycles[0]!.pending).toBe(0)
   })
 
   it('gives nothing when a date the page prints is missing or unreadable', () => {
@@ -100,5 +115,19 @@ describe('toAttestation', () => {
     for (const iso of [out.issuedAt, out.validUntil, ...out.cycles.map(c => c.start)]) {
       expect(() => formatDay(iso)).not.toThrow()
     }
+  })
+})
+
+describe('the words of the page', () => {
+  // Any member prints their own attestation: the page states what Tallyno
+  // recorded, and never speaks in the name of the bureau.
+  it.each(['fr', 'en'] as const)('never say the bureau attests, nor that the paper is genuine (%s)', (lang) => {
+    const t = MESSAGES[lang].attestation
+    const said = [
+      t.seoTitle, t.verified, t.verifiedText, t.bureau, t.signedNote,
+      t.intro('G', 'M', 'D'), t.introNoDate('G', 'M'),
+    ].join(' ')
+    expect(said).not.toMatch(/atteste|authentique|certifie|certifies|genuine|attests/i)
+    expect(said).toMatch(/signature/i)
   })
 })
