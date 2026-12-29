@@ -1,5 +1,6 @@
 import type { PublicExpenseSummary } from '../../../app/types/summary'
 import {
+  UPSTREAM_TIMEOUT_MS,
   describeUpstreamFailure,
   isPlausibleToken,
   publicApiUrl,
@@ -24,14 +25,14 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    const raw = await $fetch<PublicExpenseSummary>(url, { query: viewerName ? { viewerName } : undefined })
+    const raw = await $fetch<PublicExpenseSummary>(url, { query: viewerName ? { viewerName } : undefined, timeout: UPSTREAM_TIMEOUT_MS })
     return toExpenseRecap(raw)
   }
   catch (e) {
     // Unknown name on a PRIVATE link: hand back the list so the page can ask again.
     if (viewerName && upstreamStatus(e) === 400) {
       try {
-        return toExpenseRecap(await $fetch<PublicExpenseSummary>(url), true)
+        return toExpenseRecap(await $fetch<PublicExpenseSummary>(url, { timeout: UPSTREAM_TIMEOUT_MS }), true)
       }
       catch (retry) {
         throw fail(retry)

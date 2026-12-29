@@ -1,5 +1,5 @@
 import type { PublicGroupSummary } from '../../../app/types/summary'
-import { describeUpstreamFailure, isPlausibleToken, publicApiUrl, toGroupRecap, upstreamError, upstreamStatus } from '../../utils/recap'
+import { UPSTREAM_TIMEOUT_MS, describeUpstreamFailure, isPlausibleToken, publicApiUrl, toGroupRecap, upstreamError, upstreamStatus } from '../../utils/recap'
 
 export default defineEventHandler(async (event) => {
   const { apiBase } = useRuntimeConfig()
@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
   if (!isPlausibleToken(token)) throw createError({ statusCode: 404, statusMessage: 'Not Found' })
 
   try {
-    const raw = await $fetch<PublicGroupSummary>(publicApiUrl(apiBase, `groups/${encodeURIComponent(token)}`))
+    const raw = await $fetch<PublicGroupSummary>(publicApiUrl(apiBase, `groups/${encodeURIComponent(token)}`), { timeout: UPSTREAM_TIMEOUT_MS })
     return toGroupRecap(raw)
   }
   catch (e) {

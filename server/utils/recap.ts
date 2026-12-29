@@ -59,6 +59,12 @@ export function toGroupRecap(raw: PublicGroupSummary): GroupRecap {
 }
 
 /**
+ * How long a page waits for tallyno-api before it says "unavailable": a
+ * slow API must not hold the visitor until the host cuts the function.
+ */
+export const UPSTREAM_TIMEOUT_MS = 8000
+
+/**
  * The URL of a public endpoint of tallyno-api. The API serves everything
  * under /v1 (it was /api/v1 before 2026-11-19), so the base is taken with
  * or without that prefix: `https://api.tallyno.com`, `.../v1/`, `.../api/v1`.

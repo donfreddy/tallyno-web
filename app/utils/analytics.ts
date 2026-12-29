@@ -1,11 +1,16 @@
 /**
  * Pure pieces of the page analytics (plugins/analytics.client.ts): what a
- * recap page may send to PostHog. No cookie, no storage, and never a token.
+ * page may send to PostHog. No cookie, no storage, and never a token nor
+ * the number of an attestation.
  */
 
-/** The page as sent: /s/<token>/me becomes /s/me, /g/<token> becomes /g. */
+/**
+ * The page as sent: /s/<token>/me becomes /s/me, /g/<token> becomes /g and
+ * /a/<number> becomes /a. The key of a page is the first segment after its
+ * letter, whatever it looks like.
+ */
 export function trackedPath(pathname: string): string {
-  return pathname.replace(/^\/([sg])\/[^/]+/, '/$1').replace(/\/+$/, '') || '/'
+  return pathname.replace(/^\/([sga])\/[^/]+/, '/$1').replace(/\/+$/, '') || '/'
 }
 
 /** Where a link written by the app came from: ?via=<code>, else utm_source. */

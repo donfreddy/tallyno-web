@@ -9,12 +9,21 @@ const CODE = /^[2-9A-HJ-NP-Z]{12}$/
 
 /**
  * The number behind what was scanned or typed: lower case, dashes and
- * spaces are forgiven. Null when it cannot be a number, so nothing else
- * is ever sent to the API.
+ * spaces are forgiven, and so is the way a path carries a space (%20, as
+ * the server route receives it). Null when it cannot be a number, so
+ * nothing else is ever sent to the API.
  */
 export function attestationCodeOf(typed: string | undefined): string | null {
-  if (typeof typed !== 'string' || typed.length > 40) return null
-  const code = typed.replace(/[\s-]/g, '').toUpperCase()
+  if (typeof typed !== 'string' || typed.length > 60) return null
+  let plain: string
+  try {
+    plain = decodeURIComponent(typed)
+  }
+  catch {
+    return null
+  }
+  if (plain.length > 40) return null
+  const code = plain.replace(/[\s-]/g, '').toUpperCase()
   return CODE.test(code) ? code : null
 }
 
@@ -30,18 +39,31 @@ const date = (v: unknown) => (typeof v === 'string' && !Number.isNaN(Date.parse(
 /**
  * Keeps of an API answer only what the paper prints. tallyno-api sends
  * nothing more; this second pass keeps the page safe if a build ever does.
+ *
+ * Null when the answer lacks what the page cannot do without (its number,
+ * its two dates, the start of a cycle): a certificate with a hole in it is
+ * not shown as genuine, the page says it is unavailable.
  */
-export function toAttestation(raw: PublicAttestation): PublicAttestation {
-  const cycles: AttestationCycle[] = (Array.isArray(raw.cycles) ? raw.cycles : []).map(c => ({
-    cycleNumber: count(c.cycleNumber),
-    start: date(c.start) ?? '',
-    end: date(c.end),
-    running: c.running === true,
-    due: count(c.due),
-    onTime: count(c.onTime),
-    late: count(c.late),
-    missed: count(c.missed),
-  }))
+export function toAttestation(raw: PublicAttestation): PublicAttestation | null {
+  const issuedAt = date(raw?.issuedAt)
+  const validUntil = date(raw?.validUntil)
+  if (!text(raw?.code) || !issuedAt || !validUntil) return null
+
+  const cycles: AttestationCycle[] = []
+  for (const c of Array.isArray(raw.cycles) ? raw.cycles : []) {
+    const start = date(c?.start)
+    if (!start) return null
+    cycles.push({
+      cycleNumber: count(c.cycleNumber),
+      start,
+      end: date(c.end),
+      running: c.running === true,
+      due: count(c.due),
+      onTime: count(c.onTime),
+      late: count(c.late),
+      missed: count(c.missed),
+    })
+  }
   return {
     code: text(raw.code),
     groupName: text(raw.groupName),
@@ -51,7 +73,7 @@ export function toAttestation(raw: PublicAttestation): PublicAttestation {
     owed: count(raw.owed),
     currency: text(raw.currency) || 'XAF',
     bureau: (Array.isArray(raw.bureau) ? raw.bureau : []).filter((n): n is string => typeof n === 'string'),
-    issuedAt: date(raw.issuedAt) ?? '',
-    validUntil: date(raw.validUntil) ?? '',
+    issuedAt,
+    validUntil,
   }
 }

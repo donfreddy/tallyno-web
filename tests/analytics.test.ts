@@ -9,6 +9,15 @@ describe('trackedPath', () => {
     expect(trackedPath('/g/Kq7-TT2pWw')).toBe('/g')
   })
 
+  it('never sends the number of an attestation, however it was typed', () => {
+    expect(trackedPath('/a/7KQ2M9XA4TBC')).toBe('/a')
+    expect(trackedPath('/a/7KQ2M9XA4TBC/')).toBe('/a')
+    expect(trackedPath('/a/7kq2-m9xa-4tbc')).toBe('/a')
+    expect(trackedPath('/a/7KQ2%20M9XA%204TBC')).toBe('/a')
+    // A number that is not one is still somebody's typing: not sent either.
+    expect(trackedPath('/a/7KQ2M9XA4TB')).toBe('/a')
+  })
+
   it('keeps the other pages as they are', () => {
     expect(trackedPath('/')).toBe('/')
     expect(trackedPath('/about/')).toBe('/about')

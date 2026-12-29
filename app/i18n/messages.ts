@@ -176,6 +176,7 @@ const fr = {
   attestation: {
     seoTitle: 'Attestation vérifiée',
     seoFallback: 'Vérifier une attestation',
+    seoDescription: 'Vérifier une attestation de régularité émise avec Tallyno.',
     verified: 'Attestation authentique',
     verifiedText:
       'Ce document a bien été émis avec Tallyno. Le numéro, les noms et les chiffres ci-dessous doivent être les mêmes que sur le papier.',
@@ -363,6 +364,7 @@ const en: Messages = {
   attestation: {
     seoTitle: 'Certificate checked',
     seoFallback: 'Check a certificate',
+    seoDescription: 'Check a certificate of good standing issued with Tallyno.',
     verified: 'Genuine certificate',
     verifiedText:
       'This document was issued with Tallyno. The number, the names and the figures below must be the same as on the paper.',
